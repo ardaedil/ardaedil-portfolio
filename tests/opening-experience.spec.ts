@@ -1,40 +1,33 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("redesigned portfolio opening", () => {
-  test("shows the founder story and preserved portfolio sections", async ({ page }) => {
+test.describe("portfolio v2", () => {
+  test("renders homepage and principal sections without horizontal overflow", async ({ page }) => {
     await page.goto("/");
-
-    await expect(page.getByRole("heading", { name: "I build software that makes AI systems more useful in the real world." })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "AgentSEO", exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: "What I'm doing right now" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Ask my portfolio anything." })).toBeVisible();
-    await expect(page.locator("#experience")).toBeAttached();
-    await expect(page.locator("#projects")).toBeAttached();
-    await expect(page.locator("#skills")).toBeAttached();
-    await expect(page.getByText("GLOBAL EXPERIENCE CONTROLLER")).toHaveCount(0);
-  });
-
-  test("opens and operates the command palette", async ({ page }, testInfo) => {
-    await page.goto("/");
-    if (testInfo.project.name.includes("mobile")) {
-      await page.getByRole("button", { name: "Open search and navigation" }).click();
-    } else {
-      await page.keyboard.press(process.platform === "darwin" ? "Meta+K" : "Control+K");
+    await expect(page.getByRole("heading", { name: "Arda Edil." })).toBeVisible();
+    await expect(page.locator(".v2-hero-lede")).toContainText("Researcher.");
+    for (const id of ["projects", "experience", "research", "about"]) {
+      await expect(page.locator("#" + id)).toBeAttached();
     }
-
-    const dialog = page.getByRole("dialog", { name: "Search and navigate" });
-    await expect(dialog).toBeVisible();
-    const search = page.getByPlaceholder("Search projects, skills, or navigate…");
-    await expect(search).toBeFocused();
-    await search.fill("machine learning");
-    await expect(dialog.getByText("MarioMind", { exact: true })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
+    await expect(page.getByText("EPFL · Spring 2027")).toBeVisible();
+    await expect(page.locator("#projects a")).toHaveCount(7);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   });
 
-  test("hero AI action scrolls to and focuses the prompt", async ({ page }) => {
+  test("opens a case study and navigates back to work", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Ask my AI" }).click();
-    await expect(page.locator("#portfolio-ai-input")).toBeFocused({ timeout: 2_000 });
+    await page.locator("#project-agentseo").click();
+    await expect(page).toHaveURL(new RegExp("/work/agentseo$"));
+    await expect(page.getByRole("heading", { name: "AgentSEO." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "02 / THE APPROACH" })).toBeVisible();
+    await page.getByRole("link", { name: "All work" }).click();
+    await expect(page).toHaveURL(new RegExp("/#projects$"));
+  });
+
+  test("navigation and resume use accessible links", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Research" }).click();
+    await expect(page).toHaveURL(/#research$/);
+    await expect(page.getByRole("link", { name: "View résumé" })).toHaveAttribute("href", "/arda-edil-resume.pdf");
+    await expect(page.getByRole("link", { name: "GitHub profile" })).toHaveAttribute("href", "https://github.com/ardaedil");
   });
 });
