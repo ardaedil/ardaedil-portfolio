@@ -2,11 +2,17 @@ import { expect, test } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
-test("captures the homepage and AgentSEO case study", async ({ page }, testInfo) => {
+test("captures the homepage and illustrated case studies", async ({ page }, testInfo) => {
   const outDir = path.join(process.cwd(), "artifacts", "screenshots");
   await mkdir(outDir, { recursive: true });
 
-  for (const [name, route] of [["homepage", "/"], ["agentseo-case-study", "/work/agentseo"]]) {
+  const pages = [
+    ["homepage", "/"],
+    ["agentseo-case-study", "/work/agentseo"],
+    ["people-connect-case-study", "/work/people-connect"],
+    ["oxpal-case-study", "/work/oxpal"],
+  ];
+  for (const [name, route] of pages) {
     await page.goto(route);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.evaluate(async () => {

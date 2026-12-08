@@ -183,7 +183,7 @@
 }
 .ed-section-title > p { max-width: 285px; }
 .ed-section-title > p, .ed-feature-copy > p:not(.ed-label), .ed-project-row > p,
-.ed-experience article > p:last-child, .ed-research article > p:not(.ed-label),
+.ed-experience-detail > p, .ed-research article > p:not(.ed-label),
 .ed-leadership article > p, .ed-footer p {
   color: var(--ed-muted);
   font-size: 14px;
@@ -217,6 +217,8 @@
 .ed-feature-lead .ed-media { border-radius: 13px 0 0 13px; border-right: 1px solid var(--ed-line); border-bottom: 0; }
 .ed-media-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 6px; background: #1c2330; }
 .ed-media img { object-fit: cover; object-position: top; transition: transform .35s ease; }
+.ed-media-figure { background: #18181b; }
+.ed-media-figure img { object-fit: contain; object-position: center; }
 .ed-feature:hover .ed-media img { transform: scale(1.018); }
 .ed-feature-copy { align-self: center; width: 100%; padding: clamp(18px, 2.2vw, 29px); }
 .ed-project-heading { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 7px 0; }
@@ -224,7 +226,7 @@
 .ed-project-heading svg, .ed-project-row svg { flex: none; color: var(--ed-accent); transition: transform .2s ease; }
 .ed-feature:hover .ed-project-heading svg, .ed-project-row:hover svg { transform: translate(2px, -2px); }
 .ed-technology, .ed-feature-copy > p.ed-technology { margin-top: 13px; font-size: 12px; color: var(--ed-muted); line-height: 1.5; }
-.ed-feature-copy .ed-media-note { margin-top: 10px; color: var(--ed-accent); font-size: 12px; }
+.ed-feature-copy > p.ed-media-note { margin-top: 10px; color: var(--ed-accent); font-size: 12px; }
 .ed-more-title { margin: 42px 0 14px; font-size: 19px; font-weight: 570; letter-spacing: -.026em; }
 .ed-project-list, .ed-experience { border-top: 1px solid var(--ed-line); }
 .ed-project-row, .ed-experience article {
@@ -247,10 +249,46 @@
 .ed-experience .ed-label { padding-top: 4px; }
 .ed-role { margin-top: 6px; font-size: 14px; }
 .ed-context { margin-top: 3px; color: var(--ed-muted); font-size: 12px; }
+.ed-experience-detail .ed-textlink { color: var(--ed-accent); }
+.ed-pipeline {
+  grid-column: 2 / -1;
+  min-width: 0;
+  padding: clamp(17px, 2.4vw, 28px);
+  border: 1px solid var(--ed-line);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 90%, #1b2940, transparent 90%), var(--ed-surface);
+}
+.ed-pipeline h4 {
+  margin-top: 6px;
+  font-size: clamp(19px, 2.4vw, 26px);
+  font-weight: 570;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+.ed-pipeline-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 17px;
+}
+.ed-pipeline-flow li {
+  position: relative;
+  padding: 13px;
+  border: 1px solid var(--ed-line);
+  border-radius: 8px;
+  background: #10141d;
+}
+.ed-pipeline-flow li.ed-pipeline-contribution { border-color: #667aa8; background: #1c2940; }
+.ed-pipeline-contribution .ed-label { color: var(--ed-accent); }
+.ed-pipeline-flow strong { display: block; margin-block: 5px; font-size: 14px; font-weight: 600; }
+.ed-pipeline-flow li p:last-of-type, .ed-pipeline-note { color: var(--ed-muted); font-size: 13px; line-height: 1.55; }
+.ed-pipeline-flow svg { position: absolute; top: calc(50% - 7px); right: -20px; color: var(--ed-accent); }
+.ed-pipeline-note { margin-top: 13px; }
 .ed-research, .ed-leadership { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .ed-research article, .ed-leadership article { padding-top: 20px; border-top: 1px solid var(--ed-line); }
 .ed-research h3 { margin-block: 8px; }
 .ed-research .ed-textlink { margin-top: 8px; color: var(--ed-accent); }
+.ed-research-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .ed-leadership { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ed-leadership article > p { margin-top: 7px; }
 .ed-about { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
@@ -272,6 +310,7 @@
 .ed-case-meta .ed-technology { margin-top: 0; }
 .ed-case-meta .ed-textlink { color: var(--ed-accent); }
 .ed-case-media { min-width: 0; }
+.ed-case-published { width: min(100%, 752px); margin-inline: auto; }
 .ed-case-image {
   display: block;
   position: relative;
@@ -299,6 +338,10 @@
 .ed-case-image:hover .ed-expand { background: #35415a; }
 .ed-case-media figcaption { display: flex; gap: 3px 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--ed-muted); }
 .ed-case-media figcaption strong { color: var(--ed-text); font-weight: 570; }
+.ed-feature-copy > p.ed-figure-credit, .ed-figure-credit { font-size: 11px; color: var(--ed-muted); line-height: 1.55; }
+.ed-figure-credit { flex-basis: 100%; }
+.ed-figure-credit a { color: var(--ed-accent); text-decoration: underline; text-underline-offset: 2px; }
+.ed-feature-copy > .ed-figure-credit { margin-top: 7px; }
 .ed-case-story { margin: clamp(42px, 7vw, 84px) auto; max-width: 910px; border-top: 1px solid var(--ed-line); }
 .ed-case-section { display: grid; grid-template-columns: minmax(134px, .48fr) minmax(0, 1.52fr); gap: 9px 28px; padding-block: 24px; border-bottom: 1px solid var(--ed-line); }
 .ed-case-section h2 { font-size: 19px; letter-spacing: -.03em; font-weight: 580; }
@@ -315,6 +358,7 @@
   .ed-feature-grid { grid-template-columns: 1fr; gap: 18px; }
   .ed-feature-lead { display: flex; }
   .ed-feature-lead .ed-media { border-radius: 13px 13px 0 0; border-right: 0; border-bottom: 1px solid var(--ed-line); }
+  .ed-pipeline { grid-column: 1 / -1; }
 }
 
 @media (max-width: 620px) {
@@ -335,6 +379,9 @@
   .ed-project-row > svg { grid-column: 2; grid-row: 1; }
   .ed-experience article, .ed-research, .ed-leadership, .ed-about, .ed-case-section { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .ed-research, .ed-leadership { gap: 20px; }
+  .ed-pipeline { margin-top: 7px; }
+  .ed-pipeline-flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .ed-pipeline-flow svg { inset: auto auto -19px calc(50% - 7px); transform: rotate(90deg); }
   .ed-footer { padding-block: 34px; }
   .ed-expand { width: 32px; height: 32px; right: 7px; bottom: 7px; }
 }

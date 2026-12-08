@@ -1,3 +1,5 @@
+export const oxpalPaper = "https://doi.org/10.1007/978-3-031-78561-0_2";
+
 export const projects = [
   {
     slug: "agentseo",
@@ -39,19 +41,6 @@ export const projects = [
     urlLabel: "View source",
   },
   {
-    slug: "mariomind",
-    title: "MarioMind",
-    category: "Reinforcement learning",
-    year: "2026",
-    stack: ["Python", "DQN", "Double DQN"],
-    summary: "A controlled experiment framework for deep reinforcement learning.",
-    problem: "Reward design and exploration choices make comparisons between reinforcement learning agents difficult.",
-    approach: "Implemented configurable reward shaping, frame stacking, replay buffers, exploration schedules, and baseline agents.",
-    outcome: "The lab provides scripts for repeatable training, checkpoint evaluation, baseline comparisons, and failure analysis.",
-    url: "https://github.com/ardaedil/Mario-Mind",
-    urlLabel: "View source",
-  },
-  {
     slug: "people-connect",
     title: "People Connect",
     category: "Student consulting",
@@ -60,7 +49,7 @@ export const projects = [
     summary: "An organizational directory and task-discovery tool for Michigan Medicine Family Medicine.",
     problem: "Finding the right person or resource for an unfamiliar task can be challenging.",
     approach: "I coordinated a student development team, translated stakeholder needs into sprint milestones, and supported integration and testing.",
-    outcome: "The team integrated the directory and task-discovery workflows into an MVP for stakeholder review.",
+    outcome: "The team integrated reporting-line exploration, a searchable directory, and task-to-role lookup into a prototype for stakeholder review. The offline demo shows these workflows with fictional records and task mappings.",
     url: null,
   },
   {
@@ -71,22 +60,10 @@ export const projects = [
     stack: ["HCI", "PPG", "Biofeedback"],
     summary: "Human-centered biofeedback combining heart-rate variability sensing and guided breathing.",
     problem: "Physiological signals need to be accessible and engaging to their intended users.",
-    approach: "Contributed to a child-friendly interactive system with PPG-based sensing, Bluetooth, and guided breathing.",
-    outcome: "Presented at HCI International 2024 and contributed to a Springer CCIS publication.",
-    url: "https://link.springer.com/chapter/10.1007/978-3-031-78561-0_2",
+    approach: "I contributed to hardware integration, signal processing, and the companion mobile app. The prototype pairs a 3D-printed handheld sensor with Bluetooth, heart-rate variability feedback, and guided breathing.",
+    outcome: "We presented the prototype at HCI International 2024 and published its design and proposed evaluation in Springer’s Communications in Computer and Information Science.",
+    url: oxpalPaper,
     urlLabel: "Read the paper",
-  },
-  {
-    slug: "rag-stock-analyzer",
-    title: "RAG Stock Analyzer",
-    category: "Applied machine learning",
-    year: "2024",
-    stack: ["LangChain", "FAISS", "OpenAI"],
-    summary: "Retrieval-augmented financial question answering grounded in relevant documents.",
-    problem: "Language models can generate unsupported answers when financial context is missing.",
-    approach: "Built a retrieval pipeline with filtering and evaluated answer quality against a baseline.",
-    outcome: "The evaluation compared answers with and without retrieval grounding and identified cases where retrieval quality affected the response.",
-    url: null,
   },
 ];
 
@@ -97,13 +74,14 @@ export const experience = [
     period: "Oct 2026 – Present",
     context: "Student consulting project",
     detail: "Lead five student developers building an organizational directory and task-discovery tool. Coordinate sprint planning, requirements, GitHub workflows, integration, and stakeholder review.",
+    projectSlug: "people-connect",
   },
   {
     org: "BGTS",
     role: "Software Engineering Intern",
     period: "Jun – Aug 2026",
     context: "Internship",
-    detail: "Developed ranked matching for proposal evidence, defined JSON contracts, and implemented validation and unit tests.",
+    detail: "Built the librarian module for CaseForge, an intern-cohort project that helps proposal teams find relevant evidence from past engagements.",
   },
   {
     org: "Menlo Innovations",

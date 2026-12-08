@@ -12,10 +12,8 @@ const screenshotsPerProject = new Map([
   ["agentseo", 4],
   ["paltune", 2],
   ["varlens-ai", 2],
-  ["mariomind", 0],
-  ["people-connect", 0],
-  ["oxpal", 0],
-  ["rag-stock-analyzer", 0],
+  ["people-connect", 2],
+  ["oxpal", 2],
 ]);
 
 async function checkLayout(page: Page) {
@@ -43,7 +41,7 @@ test.describe("portfolio v2", () => {
     await expect(page.locator(".ed-statement")).toContainText("Building reliable software.");
 
     const experience = page.locator("#experience");
-    await expect(experience.getByRole("article").getByRole("heading")).toHaveText(organizations);
+    await expect(experience.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(organizations);
     await expect(experience.getByText(/Student consulting project/)).toHaveCount(2);
     const leadership = page.locator("#leadership");
     await expect(leadership.getByRole("article")).toHaveCount(3);
@@ -55,8 +53,15 @@ test.describe("portfolio v2", () => {
     await expect(leadership).toContainText("University of Michigan technology consulting club");
     await expect(page.getByText("EPFL exchange · Spring 2027")).toBeVisible();
     await expect(page.locator("#about")).toContainText("Lausanne, Switzerland");
-    await expect(page.locator("#projects a")).toHaveCount(7);
-    await expect(page.locator("#projects img")).toHaveCount(3);
+    const work = page.locator("#projects");
+    await expect(work.locator("a")).toHaveCount(5);
+    await expect(work.locator("img")).toHaveCount(5);
+    await expect(work.getByText("Fictional demo data", { exact: true })).toBeVisible();
+    await expect(work.getByText("Prototype photo · Figure 2")).toBeVisible();
+    await expect(work.getByText(/MarioMind|Stock Analyzer/)).toHaveCount(0);
+    const pipeline = experience.getByRole("figure", { name: "From RFP requirements to proposal evidence" });
+    await expect(pipeline.getByRole("listitem")).toHaveCount(3);
+    await expect(pipeline.getByText("Librarian module", { exact: true })).toBeVisible();
     await expect(page.getByText("Deterministic demo result")).toBeVisible();
     await checkLayout(page);
     await checkImages(page);
@@ -104,12 +109,21 @@ test.describe("portfolio v2", () => {
       expect(response?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.locator("main img")).toHaveCount(screenshotCount);
+      if (slug === "people-connect") {
+        await expect(page.getByText(/fictional grant submission task mapped/)).toBeVisible();
+      }
+      if (slug === "oxpal") {
+        await expect(page.getByRole("link", { name: "Source paper", exact: true })).toHaveCount(2);
+        await expect(page.getByText(/First published in HCI International 2024/)).toHaveCount(2);
+      }
       await checkLayout(page);
       await checkImages(page);
       await checkAccessibility(page);
     }
     expect(errors).toEqual([]);
-    const missing = await page.goto("/work/project-that-does-not-exist");
-    expect(missing?.status()).toBe(404);
+    for (const slug of ["mariomind", "rag-stock-analyzer", "project-that-does-not-exist"]) {
+      const missing = await page.goto(`/work/${slug}`);
+      expect(missing?.status()).toBe(404);
+    }
   });
 });

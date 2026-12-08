@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Github, MapPin } from "lucide-react";
+import CaseForgePipeline from "../src/components/CaseForgePipeline";
 import PortfolioHeader from "../src/components/PortfolioHeader";
-import { experience, leadership, projects } from "../src/lib/portfolio-v2";
+import { experience, leadership, oxpalPaper, projects } from "../src/lib/portfolio-v2";
 import { getProjectMedia } from "../src/lib/project-media";
 
 export default function Home() {
@@ -51,13 +52,13 @@ export default function Home() {
         <section id="projects" className="ed-section" aria-labelledby="work-title">
           <div className="ed-section-title">
             <h2 id="work-title">Selected work</h2>
-            <p>AI infrastructure, product engineering, and applied machine learning.</p>
+            <p>Software engineering, product design, and published research.</p>
           </div>
           <div className="ed-feature-grid">
             {featured.map(({ project, cover }, index) => cover && (
               <article key={project.slug} className={index === 0 ? "ed-feature ed-feature-lead" : "ed-feature"}>
                 <div className="ed-media">
-                  <div className="ed-media-frame">
+                  <div className={`ed-media-frame${cover.figure ? " ed-media-figure" : ""}`}>
                     <Image src={cover.src} alt={cover.alt} fill
                       sizes={index === 0 ? "(max-width: 800px) calc(100vw - 60px), (max-width: 1340px) 68vw, 845px"
                         : "(max-width: 800px) calc(100vw - 60px), (max-width: 1340px) 44vw, 560px"} />
@@ -76,23 +77,28 @@ export default function Home() {
                   <p>{project.summary}</p>
                   <p className="ed-technology">{project.stack.join(" · ")}</p>
                   {cover.note && <p className="ed-media-note">{cover.note}</p>}
+                  {cover.figure && <p className="ed-figure-credit">{cover.figure.credit}</p>}
                 </div>
               </article>
             ))}
           </div>
-          <h3 className="ed-more-title">More projects</h3>
-          <div className="ed-project-list">
-            {remaining.map(({ project }) => (
-              <Link key={project.slug} id={`project-${project.slug}`} href={`/work/${project.slug}`} className="ed-project-row">
-                <div>
-                  <p className="ed-label">{project.category} <span aria-hidden="true">/</span> {project.year}</p>
-                  <h4>{project.title}</h4>
-                </div>
-                <p>{project.summary}</p>
-                <ArrowUpRight size={19} aria-hidden="true" />
-              </Link>
-            ))}
-          </div>
+          {remaining.length > 0 && (
+            <>
+              <h3 className="ed-more-title">More projects</h3>
+              <div className="ed-project-list">
+                {remaining.map(({ project }) => (
+                  <Link key={project.slug} id={`project-${project.slug}`} href={`/work/${project.slug}`} className="ed-project-row">
+                    <div>
+                      <p className="ed-label">{project.category} <span aria-hidden="true">/</span> {project.year}</p>
+                      <h4>{project.title}</h4>
+                    </div>
+                    <p>{project.summary}</p>
+                    <ArrowUpRight size={19} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
         </section>
 
         <section id="experience" className="ed-section" aria-labelledby="experience-title">
@@ -109,7 +115,15 @@ export default function Home() {
                   <p className="ed-role">{entry.role}</p>
                   <p className="ed-context">{entry.context}</p>
                 </div>
-                <p>{entry.detail}</p>
+                <div className="ed-experience-detail">
+                  <p>{entry.detail}</p>
+                  {entry.projectSlug && (
+                    <Link className="ed-textlink" href={`/work/${entry.projectSlug}`}>
+                      View demo screenshots <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+                {entry.org === "BGTS" && <CaseForgePipeline />}
               </article>
             ))}
           </div>
@@ -122,13 +136,15 @@ export default function Home() {
               <p className="ed-label">Publication <span aria-hidden="true">/</span> 2024</p>
               <h3>OxPal &amp; human-centered computing</h3>
               <p>Physiological sensing, interactive biofeedback, and guided breathing. Presented at HCI International 2024.</p>
-              <Link className="ed-textlink" href="/work/oxpal">Read case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <div className="ed-research-links">
+                <Link className="ed-textlink" href="/work/oxpal">Read case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                <a className="ed-textlink" href={oxpalPaper}>Read the paper <ArrowUpRight size={16} aria-hidden="true" /></a>
+              </div>
             </article>
             <article>
               <p className="ed-label">Current interests</p>
               <h3>Learning systems &amp; computation</h3>
               <p>Machine learning, reinforcement learning, quantum computing, and human-centered systems.</p>
-              <Link className="ed-textlink" href="/work/mariomind">Explore RL work <ArrowUpRight size={16} aria-hidden="true" /></Link>
             </article>
           </div>
         </section>

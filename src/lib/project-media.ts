@@ -1,16 +1,20 @@
 import "server-only";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { oxpalPaper } from "./portfolio-v2";
 
-export type ProjectScreenshot = {
+export type ProjectMedia = {
   src: string;
   alt: string;
   title: string;
   caption: string;
   note?: string;
+  figure?: { width: number; height: number; credit: string; source: string };
 };
 
-const screenshots: Record<string, ProjectScreenshot[]> = {
+const oxpalCredit = "Özkurt et al. First published in HCI International 2024 – Late Breaking Posters, CCIS vol. 2321, p. 17 (2025), by Springer Nature.";
+
+const mediaByProject: Record<string, ProjectMedia[]> = {
   agentseo: [
     {
       src: "/projects/agentseo-evaluation.webp",
@@ -67,10 +71,42 @@ const screenshots: Record<string, ProjectScreenshot[]> = {
       caption: "The local upload interface and its supported review scope.",
     },
   ],
+  "people-connect": [
+    {
+      src: "/projects/people-connect-explorer.webp",
+      alt: "People Connect offline prototype showing a fictional Family Medicine reporting hierarchy with a selected position and its details",
+      title: "Organization explorer",
+      caption: "Explore a fictional role, its reporting line, and position details in the offline demo.",
+      note: "Fictional demo data",
+    },
+    {
+      src: "/projects/people-connect-task-search.webp",
+      alt: "People Connect demo mapping a fictional grant submission task to an example team and two positions",
+      title: "Task-to-team search",
+      caption: "A fictional grant submission task mapped to an example support team and roles.",
+    },
+  ],
+  oxpal: [
+    {
+      src: "/projects/oxpal-figure-2.webp",
+      alt: "Red 3D-printed OxPal sphere with a finger sensor opening on one side",
+      title: "3D-printed prototype",
+      caption: "Figure 2 shows the physical housing for the finger sensor.",
+      note: "Prototype photo · Figure 2",
+      figure: { width: 1001, height: 1001, credit: oxpalCredit, source: oxpalPaper },
+    },
+    {
+      src: "/projects/oxpal-figure-3.webp",
+      alt: "CAD rendering of OxPal’s internal mounting frame with an Arduino board on the lower level",
+      title: "Internal hardware layout",
+      caption: "Figure 3 shows the internal frame that holds the electronics inside the sphere.",
+      figure: { width: 1001, height: 780, credit: oxpalCredit, source: oxpalPaper },
+    },
+  ],
 };
 
-export function getProjectMedia(slug: string): ProjectScreenshot[] {
-  return (screenshots[slug] ?? []).filter(({ src }) =>
+export function getProjectMedia(slug: string): ProjectMedia[] {
+  return (mediaByProject[slug] ?? []).filter(({ src }) =>
     existsSync(join(process.cwd(), "public", src.slice(1))),
   );
 }

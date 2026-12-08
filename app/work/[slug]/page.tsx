@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import PortfolioHeader from "../../../src/components/PortfolioHeader";
-import ProjectScreenshot from "../../../src/components/ProjectScreenshot";
+import ProjectImage from "../../../src/components/ProjectImage";
 import { projects } from "../../../src/lib/portfolio-v2";
 import { getProjectMedia } from "../../../src/lib/project-media";
 
@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
 
-  const [cover, ...screenshots] = getProjectMedia(slug);
+  const [cover, ...gallery] = getProjectMedia(slug);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const sections = [
     ["The problem", project.problem],
@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </header>
 
-        {cover && <ProjectScreenshot screenshot={cover} />}
+        {cover && <ProjectImage media={cover} />}
 
         <div className="ed-case-story">
           {sections.map(([title, body]) => (
@@ -62,12 +62,12 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
 
-        {screenshots.length > 0 && (
+        {gallery.length > 0 && (
           <section className="ed-case-gallery" aria-labelledby="gallery-title">
             <h2 id="gallery-title">Inside {project.title}</h2>
             <div className="ed-gallery-grid">
-              {screenshots.map((screenshot) => (
-                <ProjectScreenshot key={screenshot.src} screenshot={screenshot} />
+              {gallery.map((media) => (
+                <ProjectImage key={media.src} media={media} />
               ))}
             </div>
           </section>
