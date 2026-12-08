@@ -1,40 +1,115 @@
-import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const organizations = [
+  "Michigan Medicine — Family Medicine People Connect",
+  "BGTS",
+  "Menlo Innovations",
+  "Setas Masterbatch",
+];
+
+const screenshotsPerProject = new Map([
+  ["agentseo", 4],
+  ["paltune", 2],
+  ["varlens-ai", 2],
+  ["mariomind", 0],
+  ["people-connect", 0],
+  ["oxpal", 0],
+  ["rag-stock-analyzer", 0],
+]);
+
+async function checkLayout(page: Page) {
+  const element = page.locator("html");
+  expect(await element.evaluate((html) => html.scrollWidth - html.clientWidth)).toBeLessThanOrEqual(1);
+}
+
+async function checkImages(page: Page) {
+  for (const image of await page.locator("main img").all()) {
+    // scrollIntoViewIfNeeded uses an observer. The scroll also enables native lazy images.
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  }
+}
+
+async function checkAccessibility(page: Page) {
+  const report = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(report.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }))).toEqual([]);
+}
 
 test.describe("portfolio v2", () => {
-  test("renders homepage and principal sections without horizontal overflow", async ({ page }) => {
+  test("renders project covers, consulting experience, leadership, and EPFL plans", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Arda Edil." })).toBeVisible();
     await expect(page.locator(".ed-statement")).toContainText("Building reliable software.");
-    for (const id of ["projects", "experience", "research", "about"]) {
-      await expect(page.locator("#" + id)).toBeAttached();
-    }
-    await expect(page.getByText("EPFL exchange · Spring 2027", { exact: false })).toBeVisible();
-    await expect(page.locator("#project-paltune img")).toBeVisible();
-    await expect(page.locator("#project-agentseo img")).toBeVisible();
-    await expect(page.locator("#experience article")).toHaveCount(4);
-    await expect(page.locator("#experience")).toContainText("Michigan Medicine");
-    await expect(page.locator("#experience")).not.toContainText("Research lab assistant");
-    await expect(page.locator("#experience")).not.toContainText("Innovation for Impact");
-    await expect(page.locator("#leadership")).toContainText("Michigan Sports Engineering and Technology (M-SET)");
+
+    const experience = page.locator("#experience");
+    await expect(experience.getByRole("article").getByRole("heading")).toHaveText(organizations);
+    await expect(experience.getByText(/Student consulting project/)).toHaveCount(2);
+    const leadership = page.locator("#leadership");
+    await expect(leadership.getByRole("article")).toHaveCount(3);
+    await expect(leadership).toContainText("Turkish Student Association");
+    await expect(leadership).toContainText("President");
+    await expect(leadership).toContainText("Michigan Sports Engineering and Technology (M-SET)");
+    await expect(leadership).toContainText("Treasurer");
+    await expect(leadership).toContainText("Innovation for Impact (IFI)");
+    await expect(leadership).toContainText("University of Michigan technology consulting club");
+    await expect(page.getByText("EPFL exchange · Spring 2027")).toBeVisible();
+    await expect(page.locator("#about")).toContainText("Lausanne, Switzerland");
     await expect(page.locator("#projects a")).toHaveCount(7);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    await expect(page.locator("#projects img")).toHaveCount(3);
+    await expect(page.getByText("Deterministic demo result")).toBeVisible();
+    await checkLayout(page);
+    await checkImages(page);
+    await checkAccessibility(page);
   });
 
-  test("opens a case study and navigates back to work", async ({ page }) => {
+  test("follows case study and in-page navigation, including a keyboard skip link", async ({ page }) => {
     await page.goto("/");
-    await page.locator("#project-agentseo").click();
-    await expect(page).toHaveURL(new RegExp("/work/agentseo$"));
+    await page.keyboard.press("Tab");
+    const skip = page.getByRole("link", { name: "Skip to content" });
+    await expect(skip).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main")).toBeFocused();
+
+    await page.getByRole("link", { name: "AgentSEO", exact: true }).click();
+    await expect(page).toHaveURL(/\/work\/agentseo$/);
     await expect(page.getByRole("heading", { name: "AgentSEO." })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "02 / THE APPROACH" })).toBeVisible();
-    await page.getByRole("link", { name: "All work" }).click();
-    await expect(page).toHaveURL(new RegExp("/#projects$"));
-  });
+    await expect(page.getByRole("heading", { name: "The approach" })).toBeVisible();
 
-  test("navigation and resume use accessible links", async ({ page }) => {
-    await page.goto("/");
+    const [imagePage] = await Promise.all([
+      page.waitForEvent("popup"),
+      page.getByRole("link", { name: /open full-size screenshot of evaluation results/i }).click(),
+    ]);
+    await expect(imagePage).toHaveURL(/\/projects\/agentseo-evaluation\.webp$/);
+    await expect.poll(() => imagePage.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(2304);
+    await imagePage.close();
+
+    await page.getByRole("link", { name: "All work" }).click();
+    await expect(page).toHaveURL(/\/#projects$/);
     await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Research" }).click();
     await expect(page).toHaveURL(/#research$/);
     await expect(page.getByRole("link", { name: "View résumé" })).toHaveAttribute("href", "/arda-edil-resume.pdf");
     await expect(page.getByRole("link", { name: "GitHub profile" })).toHaveAttribute("href", "https://github.com/ardaedil");
+    const resume = await page.request.get("/arda-edil-resume.pdf");
+    expect(resume.ok()).toBe(true);
+    expect(resume.headers()["content-type"]).toContain("application/pdf");
+  });
+
+  test("serves every project and its screenshots without page errors or overflow", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+
+    for (const [slug, screenshotCount] of screenshotsPerProject) {
+      const response = await page.goto(`/work/${slug}`);
+      expect(response?.status()).toBe(200);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.locator("main img")).toHaveCount(screenshotCount);
+      await checkLayout(page);
+      await checkImages(page);
+      await checkAccessibility(page);
+    }
+    expect(errors).toEqual([]);
+    const missing = await page.goto("/work/project-that-does-not-exist");
+    expect(missing?.status()).toBe(404);
   });
 });

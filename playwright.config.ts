@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const baseURL = process.env.PORTFOLIO_TEST_URL ?? "http://127.0.0.1:4173";
+
 export default defineConfig({
   testDir: "./tests",
   timeout: 60_000,
@@ -7,12 +9,12 @@ export default defineConfig({
   retries: 1,
   reporter: [["list"]],
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL,
     trace: "retain-on-failure",
   },
-  webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1 --port 4173",
-    url: "http://127.0.0.1:4173",
+  webServer: process.env.PORTFOLIO_TEST_URL ? undefined : {
+    command: "node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 4173",
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
@@ -28,6 +30,8 @@ export default defineConfig({
       name: "chromium-mobile",
       use: {
         ...devices["iPhone 13"],
+        browserName: "chromium",
+        deviceScaleFactor: 2,
       },
     },
   ],

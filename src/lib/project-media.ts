@@ -2,21 +2,75 @@ import "server-only";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-export type ProjectMedia = {src:string;alt:string;caption:string;fit:"contain"|"cover"};
-const screenshots: Record<string, ProjectMedia> = {
- agentseo:{src:"/projects/agentseo-dashboard.png",alt:"AgentSEO application dashboard with seeded billing demo",caption:"Application screenshot · local seeded demo",fit:"cover"},
- paltune:{src:"/projects/paltune-landing.png",alt:"Paltune pilot landing page",caption:"Application screenshot · pilot landing page",fit:"cover"},
- "varlens-ai":{src:"/projects/varlens-workbench.png",alt:"VARLens AI clip analysis workbench",caption:"Application screenshot · local workbench",fit:"cover"},
- mariomind:{src:"/projects/mariomind-experiment.png",alt:"MarioMind experiment output",caption:"Experiment screenshot · source-generated result",fit:"contain"},
- "people-connect":{src:"/projects/people-connect-demo.png",alt:"People Connect demo using approved synthetic data",caption:"Application screenshot · approved synthetic demo",fit:"cover"},
- oxpal:{src:"/projects/oxpal-prototype.png",alt:"OxPal research prototype",caption:"Research prototype",fit:"contain"},
- "rag-stock-analyzer":{src:"/projects/rag-stock-analyzer.png",alt:"RAG Stock Analyzer application",caption:"Application screenshot",fit:"cover"}
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  note?: string;
 };
-const fallback: Record<string,ProjectMedia> = {
- agentseo:{src:"/projects/agentseo-stage-a.svg",alt:"AgentSEO Stage A baseline task success rates for three model providers",caption:"Stage A evaluation · baseline success by model",fit:"contain"},
- paltune:{src:"/projects/paltune-concept.webp",alt:"Paltune tennis grip product concept",caption:"Product concept illustration · pilot in development",fit:"cover"}
+
+const screenshots: Record<string, ProjectScreenshot[]> = {
+  agentseo: [
+    {
+      src: "/projects/agentseo-evaluation.webp",
+      alt: "AgentSEO billing evaluation comparing reliable and fallible MockAgent variants across tool selection, safety, and task success",
+      title: "Evaluation results",
+      caption: "A billing benchmark run locally with deterministic MockAgent variants.",
+      note: "Synthetic MockAgent benchmark",
+    },
+    {
+      src: "/projects/agentseo-compatibility.webp",
+      alt: "AgentSEO compatibility check showing changes to tool descriptions, baseline and candidate scores, and a passing verdict",
+      title: "Compatibility check",
+      caption: "The local MockAgent run compares a baseline and candidate OpenAPI interface against the same contracts.",
+    },
+    {
+      src: "/projects/agentseo-trace.webp",
+      alt: "AgentSEO execution timeline and deterministic evaluator output for a failed synthetic billing task",
+      title: "Execution trace",
+      caption: "A fallible MockAgent task with an unexpected tool call and the corresponding evaluator output.",
+    },
+    {
+      src: "/projects/agentseo-dashboard.webp",
+      alt: "AgentSEO dashboard showing the seeded billing project and recent sandboxed benchmarks",
+      title: "Dashboard",
+      caption: "The credential-free billing demo and its synthetic benchmark runs.",
+    },
+  ],
+  paltune: [
+    {
+      src: "/projects/paltune-landing.webp",
+      alt: "Paltune pilot landing page, branded GripLab, with its labeled racket-grip concept illustration",
+      title: "Pilot landing page",
+      caption: "The local pilot site, including the concept illustration shown in the application.",
+    },
+    {
+      src: "/projects/paltune-pilot.webp",
+      alt: "Paltune pilot interest form with fields for racket setup, grip feedback, and price interest",
+      title: "Pilot interest form",
+      caption: "The local form before submission.",
+    },
+  ],
+  "varlens-ai": [
+    {
+      src: "/projects/varlens-results.webp",
+      alt: "VARLens AI showing a synthetic pitch clip, sample predictions with confidence scores, and referee review focus points",
+      title: "Analysis results interface",
+      caption: "Deterministic development output from a synthetic clip using the local stub backend.",
+      note: "Deterministic demo result",
+    },
+    {
+      src: "/projects/varlens-workbench.webp",
+      alt: "VARLens AI workbench with clip upload, review scope, and duration controls",
+      title: "Analysis workbench",
+      caption: "The local upload interface and its supported review scope.",
+    },
+  ],
 };
-export function getProjectMedia(slug:string):ProjectMedia|undefined {
- const screenshot=screenshots[slug];
- return screenshot && existsSync(join(process.cwd(),"public",screenshot.src.slice(1))) ? screenshot : fallback[slug];
+
+export function getProjectMedia(slug: string): ProjectScreenshot[] {
+  return (screenshots[slug] ?? []).filter(({ src }) =>
+    existsSync(join(process.cwd(), "public", src.slice(1))),
+  );
 }

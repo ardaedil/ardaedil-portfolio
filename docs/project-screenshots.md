@@ -1,21 +1,37 @@
-# Real project screenshots
+# Project screenshots
 
-The portfolio automatically uses reviewed images from public/projects when the corresponding file is present. Until then it uses only clearly identified project artifacts or text listings.
+The portfolio shows reviewed captures from locally running applications. The homepage uses a representative screen for each project with media, and case studies show the rest. Each case study image links to the full-size WebP.
 
-The capture workflow starts pinned public application source locally, with no production credentials, no paid model calls, no real uploads, and read-only repository permissions. It creates reviewable PNG artifacts, not automatic commits.
+| Project | Captured screens | Local source and data |
+| --- | --- | --- |
+| AgentSEO | Dashboard, compatibility check, evaluation, execution trace | [AgentSEO](https://github.com/ardaedil/AgentSEO/tree/b029a5f6fdd6de475dddbd2b96a06732ebf8d083), seeded billing sandbox and two deterministic MockAgent variants |
+| Paltune | Landing page and unsubmitted pilot interest form | [griplab](https://github.com/ardaedil/griplab/tree/18d4447d886690be9dfa2c4bc0fcb1a50a32d0ac), no Supabase configuration. The source app uses the GripLab name and includes a labeled product concept illustration. |
+| VARLens AI | Analysis workbench and populated results | [varlens-ai](https://github.com/ardaedil/varlens-ai/tree/b503030c257f794764de3d203630010c5fdde492), deterministic stub with a short synthetic pitch clip |
+| MarioMind | Text case study | The repository has no saved gameplay, checkpoints, or experiment curves. Its dummy-environment baseline ran locally. World 1-1 requires a legal local environment, which was unavailable. |
+| People Connect | Text case study | No local application or approved synthetic demonstration dataset was available for capture. |
 
-- AgentSEO: agentseo-dashboard.png (seeded billing demo)
-- Paltune: paltune-landing.png (public-facing pilot landing page from the source)
-- VARLens AI: varlens-workbench.png (local workbench with deterministic development service)
-- MarioMind: mariomind-experiment.png (actual run plot or gameplay from a legal local environment)
-- People Connect: people-connect-demo.png (approved synthetic data only; no client or patient information)
-- OxPal: oxpal-prototype.png (actual prototype photo, permission cleared)
-- RAG Stock Analyzer: rag-stock-analyzer.png (actual interface, if available)
+## Reproduce the captures
 
-To capture from a running local app, install the portfolio dependencies, run npx playwright install chromium, then run:
+Install the portfolio dependencies and Chromium with `npm ci` and `npx playwright install chromium`. Follow each linked repository's README to install and start its local application. The [capture workflow](../.github/workflows/project-screenshots.yml) records the exact app revisions and setup.
 
-    node scripts/capture-project-screenshot.mjs agentseo http://localhost:3000
-    node scripts/capture-project-screenshot.mjs paltune http://localhost:3000
-    node scripts/capture-project-screenshot.mjs varlens http://localhost:3000
+- **AgentSEO.** Start from a fresh SQLite demo database and run `python scripts/seed_demo.py`. Persist the mock compatibility run in the same database with the command below. Set the API's `CORS_ORIGINS` to the local frontend origin if using a different port from the README. The capture script runs the seeded benchmark through the browser and confirms that only the two MockAgent variants are selected.
+- **Paltune.** Start the site without Supabase credentials. The script opens the pilot form and leaves it unsubmitted.
+- **VARLens AI.** Start the API with `VARLENS_INFERENCE_BACKEND=stub`. The script verifies the backend mode, uploads its own synthetic clip to the local API, and waits for the rendered results.
 
-Start each project's app separately according to its README. Review every image for accuracy and sensitive information before copying it to public/projects and committing. Do not use generated or generic mockups as actual screenshots.
+```sh
+agentseo compare \
+  --baseline examples/compatibility-ci-demo/baseline/openapi.yaml \
+  --candidate examples/compatibility-ci-demo/candidate-safe/openapi.yaml \
+  --tasks examples/compatibility-ci-demo/contracts \
+  --models mock:reliable,mock:fallible --max-cost 0 --repository billing-demo
+```
+
+Run these commands from the portfolio checkout, adjusting the ports to match the running apps:
+
+```sh
+node scripts/capture-project-screenshot.mjs agentseo http://127.0.0.1:3101
+node scripts/capture-project-screenshot.mjs paltune http://127.0.0.1:3102
+node scripts/capture-project-screenshot.mjs varlens http://127.0.0.1:3103
+```
+
+Raw PNGs are written to `artifacts/project-screenshots/`. After checking each capture for accuracy and sensitive information, convert it to a 2304 × 1440 WebP and save it under `public/projects/`. Keep the source screenshot and caption in sync with `src/lib/project-media.ts`.

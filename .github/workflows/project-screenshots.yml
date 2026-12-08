@@ -48,6 +48,10 @@ jobs:
             pip install -e apps/backend
             export DATABASE_URL=sqlite:////tmp/agentseo-portfolio.db
             python scripts/seed_demo.py
+            agentseo compare --baseline examples/compatibility-ci-demo/baseline/openapi.yaml \
+              --candidate examples/compatibility-ci-demo/candidate-safe/openapi.yaml \
+              --tasks examples/compatibility-ci-demo/contracts --models mock:reliable,mock:fallible \
+              --max-cost 0 --repository billing-demo
             nohup uvicorn agentseo.main:app --host 127.0.0.1 --port 8000 >/tmp/project-api.log 2>&1 &
             cd apps/frontend
             npm ci

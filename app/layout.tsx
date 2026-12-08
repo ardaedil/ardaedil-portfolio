@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
+import "./portfolio.css";
 
-export const viewport = { width:"device-width", initialScale:1, themeColor:"#090b10" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#0b0d12" };
 export const metadata: Metadata = {
  metadataBase:new URL("https://ardaedil.com"),
  title:"Arda Edil | Engineer, Researcher & Builder",
@@ -9,5 +11,5 @@ export const metadata: Metadata = {
  openGraph:{title:"Arda Edil | Engineer, Researcher & Builder",description:"Selected work in applied AI, software engineering, research, and entrepreneurship.",type:"website"}
 };
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>) {
- return <html lang="en"><body className="min-h-screen bg-[#090b10] text-[#f3f5fa]">{children}</body></html>;
+ return <html lang="en"><body>{children}</body></html>;
 }
