@@ -4,11 +4,13 @@ test.describe("portfolio v2", () => {
   test("renders homepage and principal sections without horizontal overflow", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Arda Edil." })).toBeVisible();
-    await expect(page.locator(".v2-hero-lede")).toContainText("Researcher.");
+    await expect(page.locator(".ed-statement")).toContainText("Engineering intelligent systems.");
     for (const id of ["projects", "experience", "research", "about"]) {
       await expect(page.locator("#" + id)).toBeAttached();
     }
-    await expect(page.getByText("EPFL · Spring 2027")).toBeVisible();
+    await expect(page.getByText("EPFL exchange · Spring 2027", { exact: false })).toBeVisible();
+    await expect(page.getByAltText("Paltune tennis grip product concept")).toBeVisible();
+    await expect(page.getByAltText("AgentSEO Stage A baseline task success rates for three model providers")).toBeVisible();
     await expect(page.locator("#projects a")).toHaveCount(7);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   });
