@@ -2,7 +2,7 @@
 
 I’m a Computer Science student (BSE) at the University of Michigan with a strong interest in building systems that are both technically rigorous and genuinely useful to people. I’m also building AgentSEO, my startup focused on measuring and improving how reliably AI agents operate API interfaces. I enjoy working on problems where requirements are ambiguous, constraints are real, and ownership matters.
 
-I’m originally from Istanbul, Turkey, and I’m currently based in Ann Arbor, Michigan. Outside of engineering, I’m deeply interested in soccer — I support Galatasaray and play futsal with Wolverine F.C. at Michigan. I also serve as President of the Turkish Student Association (TSA) at U-M.
+I’m originally from Istanbul, Turkey, and I’m currently based in Ann Arbor, Michigan. Outside of engineering, I’m deeply interested in soccer — I support Galatasaray and play futsal with Wolverine F.C. at Michigan. I also serve as President of the Turkish Student Association (TSA) at U-M and Treasurer of Michigan Sports Engineering and Technology (M-SET). I am involved in Innovation for Impact (IFI), a U-M student technology consulting club.
 
 ## How I Think as an Engineer
 

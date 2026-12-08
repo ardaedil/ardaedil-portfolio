@@ -1,0 +1,2 @@
+# Michigan Medicine — Family Medicine People Connect
+Technical Project Manager, October 2026–present. Student technology consulting project. Lead five developers; coordinate stakeholder requirements, sprint planning, GitHub workflows, directory and task discovery integration, and MVP review.

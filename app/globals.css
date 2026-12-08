@@ -288,3 +288,31 @@ html {
 @media(max-width:850px){.ed-wrap{padding-inline:28px}.ed-hero{grid-template-columns:minmax(0,1fr) 190px;gap:30px;padding-block:72px 60px}.ed-nav nav{gap:18px}}
 @media(max-width:720px){.ed-wrap{padding-inline:20px}.ed-nav-inner{min-height:60px;flex-wrap:wrap;gap:12px;padding-block:12px}.ed-nav nav{order:3;width:100%;gap:20px;font-size:13px}.ed-hero{grid-template-columns:1fr;gap:28px;padding-block:55px 48px}.ed-photo{max-width:180px}.ed-photo-image{aspect-ratio:1}.ed-section{padding-block:46px}.ed-section-title,.ed-feature-grid,.ed-research,.ed-about{grid-template-columns:1fr;gap:18px}.ed-feature-grid{gap:36px}.ed-project-row{grid-template-columns:26px 1fr 20px;gap:8px 12px}.ed-project-row>p{grid-column:2;grid-row:2}.ed-project-row>svg{grid-column:3;grid-row:1}.ed-experience article{grid-template-columns:1fr;gap:7px}.ed-footer{flex-direction:column;align-items:start}.ed-actions{gap:16px}.editorial section[id]{scroll-margin-top:115px}}
 @media(max-width:350px){.ed-wrap{padding-inline:14px}.ed-nav nav{gap:14px}.ed-hero h1{font-size:55px}}
+
+/* Editorial polish and campus leadership */
+.editorial{--v2-accent:#a9c8ff;--v2-text:#f3f3f1;--v2-muted:#a9acb1;--v2-line:#303135}
+.ed-hero{padding-block:88px 72px}
+.ed-hero h1{letter-spacing:-.065em;font-size:clamp(58px,8vw,102px)}
+.ed-statement{max-width:720px}
+.ed-photo-image{border-radius:12px;aspect-ratio:4/5}
+.ed-feature-grid{gap:26px}
+.ed-feature-link{height:100%;border:1px solid var(--ed-line);border-radius:14px;overflow:hidden;background:#17181b;transition:border-color .2s,transform .2s}
+.ed-feature-link:hover{border-color:#616c81;transform:translateY(-3px)}
+.ed-feature .ed-media{border:0;border-bottom:1px solid var(--ed-line);border-radius:0;aspect-ratio:16/10}
+.ed-feature .ed-media-caption,.ed-feature .ed-feature-meta,.ed-feature .ed-project-heading,.ed-feature .ed-project-copy,.ed-feature .ed-stack{margin-inline:22px}
+.ed-feature .ed-stack{margin-bottom:22px}
+.ed-feature .ed-media-caption{margin-bottom:17px}
+.ed-media img.object-cover{object-position:top center}
+.ed-media-agentseo img.object-cover{padding:0}
+.ed-project-row{transition:background .2s;padding-inline:10px}
+.ed-project-row:hover{background:#17181b}
+.ed-context{font-size:11px;color:var(--ed-muted);line-height:1.5;margin-top:5px}
+.ed-leadership{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ed-leadership article{padding:22px;border:1px solid var(--ed-line);background:#17181b;border-radius:12px}
+.ed-leadership h3{font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.35;margin:10px 0}
+.ed-leadership article>p:last-child{font-size:13px;color:var(--ed-muted);line-height:1.6}
+.ed-case-media{margin-bottom:28px}
+.ed-case-media .ed-case-image{border:1px solid var(--ed-line)}
+.ed-case-media .ed-case-image img.object-cover{object-fit:cover;object-position:top center;padding:0}
+@media(max-width:850px){.ed-nav nav{gap:15px}.ed-hero{padding-block:65px 52px}}
+@media(max-width:720px){.ed-nav nav{flex-wrap:wrap;gap:12px 17px}.ed-hero{padding-block:50px 45px}.ed-photo-image{aspect-ratio:1}.ed-leadership{grid-template-columns:1fr}.ed-feature-grid{gap:20px}.ed-project-row{padding-inline:0}}
