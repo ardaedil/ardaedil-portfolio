@@ -338,3 +338,7 @@
   .ed-footer { padding-block: 34px; }
   .ed-expand { width: 32px; height: 32px; right: 7px; bottom: 7px; }
 }
+
+@media (max-width: 360px) {
+  .ed-nav nav { column-gap: 4px; }
+}
