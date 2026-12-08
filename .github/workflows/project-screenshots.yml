@@ -1,0 +1,78 @@
+name: Capture portfolio project screenshots
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/project-screenshots.yml'
+      - 'scripts/capture-project-screenshot.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'portfolio-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [agentseo, paltune, varlens]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install screenshot runner
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Start actual project locally (no credentials or paid models)
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          case "$PROJECT" in
+            agentseo) repo=AgentSEO; commit=b029a5f6fdd6de475dddbd2b96a06732ebf8d083 ;;
+            paltune) repo=griplab; commit=18d4447d886690be9dfa2c4bc0fcb1a50a32d0ac ;;
+            varlens) repo=varlens-ai; commit=b503030c257f794764de3d203630010c5fdde492 ;;
+          esac
+          git init /tmp/portfolio-app
+          git -C /tmp/portfolio-app fetch --depth=1 "https://github.com/ardaedil/$repo.git" "$commit"
+          git -C /tmp/portfolio-app checkout --detach FETCH_HEAD
+          cd /tmp/portfolio-app
+          if [ "$PROJECT" = agentseo ]; then
+            python3 -m venv /tmp/portfolio-venv
+            source /tmp/portfolio-venv/bin/activate
+            pip install -e apps/backend
+            export DATABASE_URL=sqlite:////tmp/agentseo-portfolio.db
+            python scripts/seed_demo.py
+            nohup uvicorn agentseo.main:app --host 127.0.0.1 --port 8000 >/tmp/project-api.log 2>&1 &
+            cd apps/frontend
+            npm ci
+            NEXT_PUBLIC_API_URL=http://localhost:8000 nohup npm run dev -- --hostname 0.0.0.0 >/tmp/project-web.log 2>&1 &
+          elif [ "$PROJECT" = paltune ]; then
+            npm ci
+            nohup npm run dev -- --hostname 0.0.0.0 >/tmp/project-web.log 2>&1 &
+          else
+            python3 -m venv /tmp/portfolio-venv
+            source /tmp/portfolio-venv/bin/activate
+            pip install -r services/api/requirements.txt
+            VARLENS_INFERENCE_BACKEND=stub nohup python -m uvicorn services.api.app.main:app --host 127.0.0.1 --port 8000 >/tmp/project-api.log 2>&1 &
+            corepack enable
+            pnpm install --frozen-lockfile
+            API_BASE_URL=http://localhost:8000 nohup pnpm dev:web >/tmp/project-web.log 2>&1 &
+          fi
+      - name: Capture verified application screen
+        run: node scripts/capture-project-screenshot.mjs ${{ matrix.project }}
+      - name: Upload image for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: project-screenshot-${{ matrix.project }}
+          path: artifacts/project-screenshots/*.png
+          if-no-files-found: error
+      - name: Display diagnostics on failure
+        if: failure()
+        run: |
+          tail -n 80 /tmp/project-api.log /tmp/project-web.log || true
