@@ -10,6 +10,8 @@ The homepage uses a representative image for each project with media. Case studi
 | People Connect | Organization explorer and task-to-team search | Supplied offline prototype in its fictional demo mode. The captures show the reporting hierarchy and a grant-submission example. |
 | OxPal | Printed prototype and internal hardware layout | Author-created figures 2 and 3 from [the OxPal chapter](https://doi.org/10.1007/978-3-031-78561-0_2), credited on the site. The WebPs preserve the published images’ proportions. |
 
+The interactive OxPal view reconstructs the internal frame from Figures 3 and 4. The plate width follows the published drawing. The vertical spacing and Arduino details are approximate. The original Figure 3 remains available in the viewer and the project gallery.
+
 The BGTS CaseForge pipeline is an HTML diagram based on the [internship notes](../content/experience/bgts.md). It describes the librarian module using abstract inputs and outputs.
 
 The leadership section uses two existing WebPs from the [TSA event albums](https://ardaedil.github.io/tsa-website/events.html). The [TSA photo manifest](https://github.com/ardaedil/tsa-website/blob/dec9bfa9f0887840ab52c1856ce43777d497abd7/data/photo-sources.json) records the original filenames for the Vic South welcome barbecue and intramural soccer group photos.

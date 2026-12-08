@@ -106,6 +106,74 @@ test.describe("portfolio v2", () => {
     expect(resume.headers()["content-type"]).toContain("application/pdf");
   });
 
+  test("explores the OxPal reconstruction and reads the credited abstract excerpt", async ({ page }, testInfo) => {
+    await page.goto("/#research");
+    const research = page.locator("#research");
+    const disclosure = research.locator("summary").filter({ hasText: "Abstract excerpt" });
+    await disclosure.click();
+    await expect(research.locator("blockquote")).toContainText("we propose OxPal");
+    await expect(research.getByRole("link", { name: "Full abstract at Springer" })).toHaveAttribute("href", /978-3-031-78561-0_2$/);
+    await expect(page.locator("canvas")).toHaveCount(0);
+
+    const trigger = research.getByRole("button", { name: "Explore in 3D" });
+    await trigger.click();
+    const viewer = page.getByRole("dialog", { name: "Inside OxPal" });
+    await expect(viewer).toBeVisible();
+    await expect(viewer).toContainText("Approximate model based on Figures 3 and 4.");
+    const canvas = viewer.getByRole("img", { name: /rotatable reconstruction/i });
+    await expect(canvas).toBeVisible();
+    const isometric = await canvas.screenshot();
+    if (testInfo.project.use.isMobile) {
+      const bounds = await canvas.boundingBox();
+      if (!bounds) throw new Error("The OxPal model has no viewport bounds.");
+      const x = Math.round(bounds.x + bounds.width / 2);
+      const y = Math.round(bounds.y + bounds.height / 2);
+      const touch = await page.context().newCDPSession(page);
+      await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + 48, y: y - 18 }] });
+      await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await touch.detach();
+    } else {
+      await canvas.focus();
+      await page.keyboard.press("ArrowRight");
+    }
+    expect((await canvas.screenshot()).equals(isometric)).toBe(false);
+    await viewer.getByRole("button", { name: "Top", exact: true }).click();
+    await viewer.getByRole("button", { name: "Exploded view" }).click();
+    await expect(viewer.getByRole("button", { name: "Exploded view" })).toHaveAttribute("aria-pressed", "true");
+    await viewer.getByRole("button", { name: "Reset" }).click();
+    await expect(viewer.getByRole("button", { name: "Exploded view" })).toHaveAttribute("aria-pressed", "false");
+    await expect(viewer.getByRole("link", { name: /published figure 3/i })).toHaveAttribute("href", "/projects/oxpal-figure-3.webp");
+    await checkAccessibility(page);
+    if (testInfo.project.use.isMobile) {
+      await viewer.getByRole("button", { name: "Close 3D viewer" }).click();
+    } else {
+      await page.keyboard.press("Escape");
+    }
+    await expect(viewer).not.toBeVisible();
+    await expect(trigger).toBeFocused();
+
+    await page.goto("/work/oxpal");
+    await expect(page.getByRole("heading", { name: "Abstract excerpt" })).toBeVisible();
+    await page.getByRole("button", { name: "Explore in 3D" }).click();
+    await expect(page.getByRole("dialog", { name: "Inside OxPal" })).toBeVisible();
+  });
+
+  test("shows the original OxPal figure when WebGL is unavailable", async ({ page }) => {
+    await page.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+        if (type.startsWith("webgl")) return null;
+        return Reflect.apply(getContext, this, [type, ...args]);
+      } as typeof getContext;
+    });
+    await page.goto("/#research");
+    await page.getByRole("button", { name: "Explore in 3D" }).click();
+    const viewer = page.getByRole("dialog", { name: "Inside OxPal" });
+    await expect(viewer.getByRole("status")).toHaveText("3D is unavailable. Showing the published figure.");
+    await expect.poll(() => viewer.getByRole("img").evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  });
+
   test("serves every project and its screenshots without page errors or overflow", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));

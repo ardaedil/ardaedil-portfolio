@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
 import CaseForgePipeline from "../src/components/CaseForgePipeline";
+import OxpalAbstract from "../src/components/OxpalAbstract";
+import OxpalViewer from "../src/components/OxpalViewer";
 import PortfolioHeader from "../src/components/PortfolioHeader";
 import PortfolioLeadership from "../src/components/PortfolioLeadership";
 import { experience, linkedIn, oxpalPaper, projects } from "../src/lib/portfolio-v2";
@@ -141,12 +143,16 @@ export default function Home() {
                 <Link className="ed-textlink" href="/work/oxpal">Read case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
                 <a className="ed-textlink" href={oxpalPaper}>Read the paper <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
+              <OxpalAbstract compact />
             </div>
             {oxpalFigure && (
               <figure className="ed-research-figure">
-                <Link className="ed-research-image" href="/work/oxpal" aria-label="Open the OxPal hardware case study">
-                  <Image src={oxpalFigure.src} alt={oxpalFigure.alt} fill sizes="(max-width: 620px) calc(100vw - 40px), 445px" />
-                </Link>
+                <div className="ed-research-visual">
+                  <Link className="ed-research-image" href="/work/oxpal" aria-label="Open the OxPal hardware case study">
+                    <Image src={oxpalFigure.src} alt={oxpalFigure.alt} fill sizes="(max-width: 620px) calc(100vw - 40px), 445px" />
+                  </Link>
+                  <OxpalViewer figure={{ src: oxpalFigure.src, alt: oxpalFigure.alt }} overlay />
+                </div>
                 <figcaption>
                   <strong>{oxpalFigure.title} · Figure 3</strong>
                   {oxpalFigure.figure && <small className="ed-figure-credit">{oxpalFigure.figure.credit}</small>}

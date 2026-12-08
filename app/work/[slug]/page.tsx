@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import OxpalAbstract from "../../../src/components/OxpalAbstract";
+import OxpalViewer from "../../../src/components/OxpalViewer";
 import PortfolioHeader from "../../../src/components/PortfolioHeader";
 import ProjectImage from "../../../src/components/ProjectImage";
 import { projects } from "../../../src/lib/portfolio-v2";
@@ -27,6 +29,7 @@ export default async function ProjectPage({ params }: Props) {
 
   const study = caseStudies[project.slug];
   const [cover, ...gallery] = getProjectMedia(slug);
+  const oxpalFigure = project.slug === "oxpal" ? gallery[0] : undefined;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
@@ -71,6 +74,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </section>
 
+        {oxpalFigure && <OxpalAbstract />}
         {cover && <ProjectImage media={cover} />}
 
         <div className="ed-case-story">
@@ -95,7 +99,10 @@ export default async function ProjectPage({ params }: Props) {
 
         {gallery.length > 0 && (
           <section className="ed-case-gallery" aria-labelledby="gallery-title">
-            <h2 id="gallery-title">Inside {project.title}</h2>
+            <div className="ed-case-gallery-heading">
+              <h2 id="gallery-title">Inside {project.title}</h2>
+              {oxpalFigure && <OxpalViewer figure={{ src: oxpalFigure.src, alt: oxpalFigure.alt }} />}
+            </div>
             <div className="ed-gallery-grid">
               {gallery.map((media) => (
                 <ProjectImage key={media.src} media={media} />
