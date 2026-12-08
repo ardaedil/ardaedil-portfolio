@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Github, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
 import CaseForgePipeline from "../src/components/CaseForgePipeline";
 import PortfolioHeader from "../src/components/PortfolioHeader";
 import { experience, leadership, oxpalPaper, projects } from "../src/lib/portfolio-v2";
@@ -20,12 +20,12 @@ export default function Home() {
       <main id="content" className="ed-wrap" tabIndex={-1}>
         <section className="ed-hero" aria-labelledby="hero-title">
           <div className="ed-intro">
-            <p className="ed-label"><MapPin size={14} aria-hidden="true" /> Ann Arbor, Michigan</p>
+            <p className="ed-label ed-location">Ann Arbor, Michigan</p>
             <h1 id="hero-title">Arda Edil<span>.</span></h1>
-            <p className="ed-statement">Building reliable software.<br /><span>Exploring intelligent systems.</span></p>
+            <p className="ed-statement">Software engineering &amp; applied AI</p>
             <p className="ed-lede">
-              I study computer science at the University of Michigan and build software across applied AI,
-              product engineering, and research.
+              I study computer science at the University of Michigan. My work spans AI agent
+              evaluation, computer vision, and product engineering.
             </p>
             <div className="ed-actions">
               <a className="ed-primary" href="#projects">Selected work <ArrowDown size={16} aria-hidden="true" /></a>
@@ -40,7 +40,7 @@ export default function Home() {
           <figure className="ed-portrait">
             <div className="ed-photo">
               <Image src="/headshot.jpg" alt="Portrait of Arda Edil" fill preload
-                sizes="(max-width: 620px) 116px, (max-width: 800px) 220px, 300px" />
+                sizes="(max-width: 620px) 56px, (max-width: 850px) 190px, 220px" />
             </div>
             <figcaption>
               <span>University of Michigan</span>
@@ -49,10 +49,9 @@ export default function Home() {
           </figure>
         </section>
 
-        <section id="projects" className="ed-section" aria-labelledby="work-title">
+        <section id="projects" className="ed-section ed-work" aria-labelledby="work-title">
           <div className="ed-section-title">
             <h2 id="work-title">Selected work</h2>
-            <p>Software engineering, product design, and published research.</p>
           </div>
           <div className="ed-feature-grid">
             {featured.map(({ project, cover }, index) => cover && (
@@ -60,8 +59,8 @@ export default function Home() {
                 <div className="ed-media">
                   <div className={`ed-media-frame${cover.figure ? " ed-media-figure" : ""}`}>
                     <Image src={cover.src} alt={cover.alt} fill
-                      sizes={index === 0 ? "(max-width: 620px) calc(100vw - 64px), (max-width: 850px) calc(100vw - 106px), (max-width: 1340px) 60vw, 730px"
-                        : "(max-width: 620px) calc(100vw - 40px), (max-width: 1340px) 44vw, 565px"} />
+                      sizes={index === 0 ? "(max-width: 620px) calc(100vw - 58px), (max-width: 850px) calc(100vw - 86px), (max-width: 1340px) 59vw, 760px"
+                        : "(max-width: 620px) calc(100vw - 40px), (max-width: 1340px) 44vw, 570px"} />
                   </div>
                 </div>
                 <div className="ed-feature-copy">
@@ -163,8 +162,7 @@ export default function Home() {
 
         <section id="about" className="ed-section ed-about" aria-labelledby="about-title">
           <div>
-            <p className="ed-label">About</p>
-            <h2 id="about-title">Beyond <em>the code.</em></h2>
+            <h2 id="about-title">About</h2>
           </div>
           <div className="ed-about-copy">
             <p>I&apos;m studying computer science with a minor in business administration at the University of Michigan. Away from my laptop, I play futsal and tennis.</p>

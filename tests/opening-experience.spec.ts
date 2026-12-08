@@ -38,7 +38,7 @@ test.describe("portfolio v2", () => {
   test("renders project covers, consulting experience, leadership, and EPFL plans", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Arda Edil." })).toBeVisible();
-    await expect(page.locator(".ed-statement")).toContainText("Building reliable software.");
+    await expect(page.getByText("Software engineering & applied AI", { exact: true })).toBeVisible();
 
     const experience = page.locator("#experience");
     await expect(experience.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(organizations);
