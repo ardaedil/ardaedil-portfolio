@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 import "./portfolio.css";
 
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#0b0d12" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#211f1c" };
 export const metadata: Metadata = {
  metadataBase:new URL("https://ardaedil.com"),
  title:"Arda Edil | Engineer, Researcher & Builder",

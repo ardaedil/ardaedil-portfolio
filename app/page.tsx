@@ -22,7 +22,7 @@ export default function Home() {
           <div className="ed-intro">
             <p className="ed-label"><MapPin size={14} aria-hidden="true" /> Ann Arbor, Michigan</p>
             <h1 id="hero-title">Arda Edil<span>.</span></h1>
-            <p className="ed-statement">Building reliable software.<br /><em>Exploring intelligent systems.</em></p>
+            <p className="ed-statement">Building reliable software.<br /><span>Exploring intelligent systems.</span></p>
             <p className="ed-lede">
               I study computer science at the University of Michigan and build software across applied AI,
               product engineering, and research.
@@ -40,7 +40,7 @@ export default function Home() {
           <figure className="ed-portrait">
             <div className="ed-photo">
               <Image src="/headshot.jpg" alt="Portrait of Arda Edil" fill preload
-                sizes="(max-width: 620px) 112px, (max-width: 800px) 200px, 288px" />
+                sizes="(max-width: 620px) 116px, (max-width: 800px) 220px, 300px" />
             </div>
             <figcaption>
               <span>University of Michigan</span>
@@ -60,8 +60,8 @@ export default function Home() {
                 <div className="ed-media">
                   <div className={`ed-media-frame${cover.figure ? " ed-media-figure" : ""}`}>
                     <Image src={cover.src} alt={cover.alt} fill
-                      sizes={index === 0 ? "(max-width: 800px) calc(100vw - 60px), (max-width: 1340px) 68vw, 845px"
-                        : "(max-width: 800px) calc(100vw - 60px), (max-width: 1340px) 44vw, 560px"} />
+                      sizes={index === 0 ? "(max-width: 620px) calc(100vw - 64px), (max-width: 850px) calc(100vw - 106px), (max-width: 1340px) 60vw, 730px"
+                        : "(max-width: 620px) calc(100vw - 40px), (max-width: 1340px) 44vw, 565px"} />
                   </div>
                 </div>
                 <div className="ed-feature-copy">

@@ -38,16 +38,22 @@ export default async function ProjectPage({ params }: Props) {
       <main id="content" className="ed-wrap ed-case" tabIndex={-1}>
         <header className="ed-case-header">
           <Link href="/#projects" className="ed-textlink"><ArrowLeft size={16} aria-hidden="true" /> All work</Link>
-          <p className="ed-label">{project.category} <span aria-hidden="true">/</span> {project.year}</p>
-          <h1>{project.title}<span>.</span></h1>
-          <p className="ed-case-lede">{project.summary}</p>
-          <div className="ed-case-meta">
-            <p className="ed-technology">{project.stack.join(" · ")}</p>
-            {project.url && (
-              <a className="ed-textlink" href={project.url}>
-                {project.urlLabel} <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
+          <div className="ed-case-heading">
+            <div>
+              <p className="ed-label">{project.category} <span aria-hidden="true">/</span> {project.year}</p>
+              <h1>{project.title}<span>.</span></h1>
+            </div>
+            <div className="ed-case-intro">
+              <p className="ed-case-lede">{project.summary}</p>
+              <div className="ed-case-meta">
+                <p className="ed-technology">{project.stack.join(" · ")}</p>
+                {project.url && (
+                  <a className="ed-textlink" href={project.url}>
+                    {project.urlLabel} <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </header>
 
