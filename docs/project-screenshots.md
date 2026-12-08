@@ -10,7 +10,7 @@ The homepage uses a representative image for each project with media. Case studi
 | People Connect | Organization explorer and task-to-team search | Supplied offline prototype in its fictional demo mode. The captures show the reporting hierarchy and a grant-submission example. |
 | OxPal | Printed prototype and internal hardware layout | Author-created figures 2 and 3 from [the OxPal chapter](https://doi.org/10.1007/978-3-031-78561-0_2), credited on the site. The WebPs preserve the published images’ proportions. |
 
-The interactive OxPal view reconstructs the internal frame from Figures 3 and 4. The plate width follows the published drawing. The vertical spacing and Arduino details are approximate. The original Figure 3 remains available in the viewer and the project gallery.
+The interactive OxPal view reconstructs the red shell from the published design and prototype photo (Figures 1 and 2) and the internal frame from Figures 3 and 4. The plate width follows the published drawing. The shell geometry, vertical spacing, and Arduino details are approximate. The viewer links to the prototype photo and the published internal hardware layout.
 
 The BGTS CaseForge pipeline is an HTML diagram based on the [internship notes](../content/experience/bgts.md). It describes the librarian module using abstract inputs and outputs.
 

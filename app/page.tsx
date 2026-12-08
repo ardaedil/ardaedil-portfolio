@@ -16,7 +16,8 @@ export default function Home() {
   });
   const featured = projectEntries.filter(({ cover }) => cover);
   const remaining = projectEntries.filter(({ cover }) => !cover);
-  const oxpalFigure = projectEntries.find(({ project }) => project.slug === "oxpal")?.gallery[0];
+  const oxpal = projectEntries.find(({ project }) => project.slug === "oxpal");
+  const oxpalFigure = oxpal?.gallery[0];
 
   return (
     <div className="editorial">
@@ -145,13 +146,13 @@ export default function Home() {
               </div>
               <OxpalAbstract compact />
             </div>
-            {oxpalFigure && (
+            {oxpalFigure && oxpal.cover && (
               <figure className="ed-research-figure">
                 <div className="ed-research-visual">
                   <Link className="ed-research-image" href="/work/oxpal" aria-label="Open the OxPal hardware case study">
                     <Image src={oxpalFigure.src} alt={oxpalFigure.alt} fill sizes="(max-width: 620px) calc(100vw - 40px), 445px" />
                   </Link>
-                  <OxpalViewer figure={{ src: oxpalFigure.src, alt: oxpalFigure.alt }} overlay />
+                  <OxpalViewer figure={oxpalFigure} prototype={oxpal.cover} overlay />
                 </div>
                 <figcaption>
                   <strong>{oxpalFigure.title} · Figure 3</strong>

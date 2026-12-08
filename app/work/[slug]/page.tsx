@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: Props) {
           <section className="ed-case-gallery" aria-labelledby="gallery-title">
             <div className="ed-case-gallery-heading">
               <h2 id="gallery-title">Inside {project.title}</h2>
-              {oxpalFigure && <OxpalViewer figure={{ src: oxpalFigure.src, alt: oxpalFigure.alt }} />}
+              {oxpalFigure && cover && <OxpalViewer figure={oxpalFigure} prototype={cover} />}
             </div>
             <div className="ed-gallery-grid">
               {gallery.map((media) => (

@@ -119,9 +119,10 @@ test.describe("portfolio v2", () => {
     await trigger.click();
     const viewer = page.getByRole("dialog", { name: "Inside OxPal" });
     await expect(viewer).toBeVisible();
-    await expect(viewer).toContainText("Approximate model based on Figures 3 and 4.");
+    await expect(viewer).toContainText("Approximate model based on the published prototype and drawings.");
     const canvas = viewer.getByRole("img", { name: /rotatable reconstruction/i });
     await expect(canvas).toBeVisible();
+    await expect(canvas).toHaveAccessibleName(/red shell and finger sensor opening/);
     const isometric = await canvas.screenshot();
     if (testInfo.project.use.isMobile) {
       const bounds = await canvas.boundingBox();
@@ -137,12 +138,22 @@ test.describe("portfolio v2", () => {
       await canvas.focus();
       await page.keyboard.press("ArrowRight");
     }
-    expect((await canvas.screenshot()).equals(isometric)).toBe(false);
+    const rotatedShell = await canvas.screenshot();
+    expect(rotatedShell.equals(isometric)).toBe(false);
+    await viewer.getByRole("button", { name: "Remove shell" }).click();
+    await expect(canvas).toHaveAccessibleName(/three-plate frame and Arduino Uno/);
+    const hardware = await canvas.screenshot();
+    expect(hardware.equals(rotatedShell)).toBe(false);
+    await viewer.getByRole("button", { name: "Replace shell" }).click();
+    await expect(canvas).toHaveAccessibleName(/red shell and finger sensor opening/);
+    expect((await canvas.screenshot()).equals(hardware)).toBe(false);
     await viewer.getByRole("button", { name: "Top", exact: true }).click();
     await viewer.getByRole("button", { name: "Exploded view" }).click();
+    await expect(canvas).toHaveAccessibleName(/three-plate frame and Arduino Uno/);
     await expect(viewer.getByRole("button", { name: "Exploded view" })).toHaveAttribute("aria-pressed", "true");
     await viewer.getByRole("button", { name: "Reset" }).click();
     await expect(viewer.getByRole("button", { name: "Exploded view" })).toHaveAttribute("aria-pressed", "false");
+    await expect(viewer.getByRole("link", { name: /Prototype photo/i })).toHaveAttribute("href", "/projects/oxpal-figure-2.webp");
     await expect(viewer.getByRole("link", { name: /published figure 3/i })).toHaveAttribute("href", "/projects/oxpal-figure-3.webp");
     await checkAccessibility(page);
     if (testInfo.project.use.isMobile) {
