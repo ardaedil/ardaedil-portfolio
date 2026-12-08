@@ -8,9 +8,6 @@ export const projects = [
     year: "2026",
     stack: ["FastAPI", "PostgreSQL", "Next.js", "LLMs"],
     summary: "Behavioral compatibility CI for agent-facing APIs and MCP servers.",
-    problem: "An API change can pass schema validation and still change which tools an agent chooses or how it uses them.",
-    approach: "AgentSEO normalizes OpenAPI tools, runs behavioral contracts against both versions in resettable sandboxes, and checks the resulting state with deterministic assertions. The report connects a verdict to the affected contracts and execution traces.",
-    outcome: "The local billing demo shows compatibility checks, cross-model comparisons, and traces using two deterministic MockAgent variants.",
     url: "https://github.com/ardaedil/AgentSEO",
     urlLabel: "View source",
   },
@@ -20,10 +17,7 @@ export const projects = [
     category: "Product engineering",
     year: "2026",
     stack: ["Next.js", "Supabase", "Product design"],
-    summary: "A prelaunch pilot for a customizable tennis racket grip insert.",
-    problem: "Racket handles and player preferences vary, and fit has to be verified on the specific handle.",
-    approach: "The pilot site explains the grip concept and collects information about players' racket setup, grip preferences, and interest at a proposed price.",
-    outcome: "The site includes a mobile-friendly signup flow. Fit and manufacturing still need to be validated on physical prototypes.",
+    summary: "A customizable tennis racket grip concept with a pilot site for researching fit and demand.",
     url: "https://github.com/ardaedil/griplab",
     urlLabel: "View source",
   },
@@ -34,9 +28,6 @@ export const projects = [
     year: "2026",
     stack: ["VideoMAE", "FastAPI", "Next.js"],
     summary: "Educational soccer clip analysis that shows uncertainty and alternative interpretations.",
-    problem: "A single angle can obscure the point of contact. A review tool needs to show what a viewer should inspect and where the evidence is limited.",
-    approach: "I connected a Next.js workbench to a FastAPI service, with shared response contracts, transient uploads, and support for serving VideoMAE checkpoints.",
-    outcome: "The screens show the upload-to-results flow with a synthetic clip and the deterministic development backend. The demo illustrates the interface for predictions, alternatives, and limitations.",
     url: "https://github.com/ardaedil/varlens-ai",
     urlLabel: "View source",
   },
@@ -47,9 +38,6 @@ export const projects = [
     year: "2026",
     stack: ["TypeScript", "Python", "Project management"],
     summary: "An organizational directory and task-discovery tool for Michigan Medicine Family Medicine.",
-    problem: "Finding the right person or resource for an unfamiliar task can be challenging.",
-    approach: "I coordinated a student development team, translated stakeholder needs into sprint milestones, and supported integration and testing.",
-    outcome: "The team integrated reporting-line exploration, a searchable directory, and task-to-role lookup into a prototype for stakeholder review. The offline demo shows these workflows with fictional records and task mappings.",
     url: null,
   },
   {
@@ -59,13 +47,12 @@ export const projects = [
     year: "2024",
     stack: ["HCI", "PPG", "Biofeedback"],
     summary: "Human-centered biofeedback combining heart-rate variability sensing and guided breathing.",
-    problem: "Physiological signals need to be accessible and engaging to their intended users.",
-    approach: "I contributed to hardware integration, signal processing, and the companion mobile app. The prototype pairs a 3D-printed handheld sensor with Bluetooth, heart-rate variability feedback, and guided breathing.",
-    outcome: "We presented the prototype at HCI International 2024 and published its design and proposed evaluation in Springer’s Communications in Computer and Information Science.",
     url: oxpalPaper,
     urlLabel: "Read the paper",
   },
-];
+] as const;
+
+export type ProjectSlug = (typeof projects)[number]["slug"];
 
 export const experience = [
   {
@@ -99,8 +86,4 @@ export const experience = [
   },
 ];
 
-export const leadership = [
-  { org: "Turkish Student Association", role: "President" },
-  { org: "Michigan Sports Engineering and Technology (M-SET)", role: "Treasurer" },
-  { org: "Innovation for Impact (IFI)", role: "University of Michigan technology consulting club" },
-];
+export const linkedIn = "https://www.linkedin.com/in/arda-edil-7908b5291/";

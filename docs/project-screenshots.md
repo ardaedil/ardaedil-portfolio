@@ -12,6 +12,8 @@ The homepage uses a representative image for each project with media. Case studi
 
 The BGTS CaseForge pipeline is an HTML diagram based on the [internship notes](../content/experience/bgts.md). It describes the librarian module using abstract inputs and outputs.
 
+The leadership section uses two existing WebPs from the [TSA event albums](https://ardaedil.github.io/tsa-website/events.html). The [TSA photo manifest](https://github.com/ardaedil/tsa-website/blob/dec9bfa9f0887840ab52c1856ce43777d497abd7/data/photo-sources.json) records the original filenames for the Vic South welcome barbecue and intramural soccer group photos.
+
 ## Reproduce the captures
 
 Install the portfolio dependencies and Chromium with `npm ci` and `npx playwright install chromium`. Follow each linked repository's README to install and start its local application. The [capture workflow](../.github/workflows/project-screenshots.yml) records the exact app revisions and setup.

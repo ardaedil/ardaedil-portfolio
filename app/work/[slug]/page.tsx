@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import PortfolioHeader from "../../../src/components/PortfolioHeader";
 import ProjectImage from "../../../src/components/ProjectImage";
 import { projects } from "../../../src/lib/portfolio-v2";
+import { caseStudies } from "../../../src/lib/project-case-studies";
 import { getProjectMedia } from "../../../src/lib/project-media";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,13 +25,9 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
 
+  const study = caseStudies[project.slug];
   const [cover, ...gallery] = getProjectMedia(slug);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const sections = [
-    ["The problem", project.problem],
-    ["The approach", project.approach],
-    ["The outcome", project.outcome],
-  ];
 
   return (
     <div className="editorial">
@@ -45,6 +42,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             <div className="ed-case-intro">
               <p className="ed-case-lede">{project.summary}</p>
+              <p className="ed-case-role"><span>My role</span> {study.role}</p>
               <div className="ed-case-meta">
                 <p className="ed-technology">{project.stack.join(" · ")}</p>
                 {project.url && (
@@ -57,15 +55,42 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </header>
 
+        <section className="ed-case-facts" aria-label="Project at a glance">
+          <dl>
+            {study.facts.map(({ value, label }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {study.reference && (
+            <a className="ed-textlink" href={study.reference.href}>
+              {study.reference.label} <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
+        </section>
+
         {cover && <ProjectImage media={cover} />}
 
         <div className="ed-case-story">
-          {sections.map(([title, body]) => (
+          {study.sections.map(({ title, paragraphs }) => (
             <section key={title} className="ed-case-section">
               <h2>{title}</h2>
-              <p>{body}</p>
+              <div>{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             </section>
           ))}
+          <section className="ed-case-section">
+            <h2>Technologies used</h2>
+            <dl className="ed-case-tech">
+              {study.technologies.map(({ label, description }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{description}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
 
         {gallery.length > 0 && (

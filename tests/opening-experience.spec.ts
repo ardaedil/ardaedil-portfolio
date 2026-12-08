@@ -51,8 +51,14 @@ test.describe("portfolio v2", () => {
     await expect(leadership).toContainText("Treasurer");
     await expect(leadership).toContainText("Innovation for Impact (IFI)");
     await expect(leadership).toContainText("University of Michigan technology consulting club");
+    await expect(leadership.getByRole("img")).toHaveCount(2);
+    await expect(leadership.getByText("Welcome barbecue at Vic South")).toBeVisible();
+    await expect(leadership.getByText("TSA intramural soccer")).toBeVisible();
+    await expect(page.locator("#research").getByRole("link", { name: "Open the OxPal hardware case study" })).toBeVisible();
     await expect(page.getByText("EPFL exchange · Spring 2027")).toBeVisible();
     await expect(page.locator("#about")).toContainText("Lausanne, Switzerland");
+    await expect(page.locator("#about")).toContainText("soccer, basketball, and futsal");
+    await expect(page.locator("#about")).not.toContainText(/tennis/i);
     const work = page.locator("#projects");
     await expect(work.locator("a")).toHaveCount(5);
     await expect(work.locator("img")).toHaveCount(5);
@@ -109,6 +115,13 @@ test.describe("portfolio v2", () => {
       expect(response?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.locator("main img")).toHaveCount(screenshotCount);
+      await expect(page.getByRole("region", { name: "Project at a glance" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Technologies used" })).toBeVisible();
+      await expect(page.getByText("My role", { exact: true })).toBeVisible();
+      if (slug === "paltune") {
+        await expect(page.getByText("Proposed price for the interest test")).toBeVisible();
+        await expect(page.getByText(/product is still a concept/)).toBeVisible();
+      }
       if (slug === "people-connect") {
         await expect(page.getByText(/fictional grant submission task mapped/)).toBeVisible();
       }

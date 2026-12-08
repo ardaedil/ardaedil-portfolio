@@ -3,16 +3,18 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
 import CaseForgePipeline from "../src/components/CaseForgePipeline";
 import PortfolioHeader from "../src/components/PortfolioHeader";
-import { experience, leadership, oxpalPaper, projects } from "../src/lib/portfolio-v2";
+import PortfolioLeadership from "../src/components/PortfolioLeadership";
+import { experience, linkedIn, oxpalPaper, projects } from "../src/lib/portfolio-v2";
 import { getProjectMedia } from "../src/lib/project-media";
 
 export default function Home() {
-  const projectEntries = projects.map((project) => ({
-    project,
-    cover: getProjectMedia(project.slug)[0],
-  }));
+  const projectEntries = projects.map((project) => {
+    const [cover, ...gallery] = getProjectMedia(project.slug);
+    return { project, cover, gallery };
+  });
   const featured = projectEntries.filter(({ cover }) => cover);
   const remaining = projectEntries.filter(({ cover }) => !cover);
+  const oxpalFigure = projectEntries.find(({ project }) => project.slug === "oxpal")?.gallery[0];
 
   return (
     <div className="editorial">
@@ -130,44 +132,47 @@ export default function Home() {
 
         <section id="research" className="ed-section" aria-labelledby="research-title">
           <div className="ed-section-title"><h2 id="research-title">Research &amp; curiosity</h2></div>
-          <div className="ed-research">
-            <article>
-              <p className="ed-label">Publication <span aria-hidden="true">/</span> 2024</p>
-              <h3>OxPal &amp; human-centered computing</h3>
-              <p>Physiological sensing, interactive biofeedback, and guided breathing. Presented at HCI International 2024.</p>
+          <article className="ed-research-feature">
+            <div className="ed-research-copy">
+              <p className="ed-label">Publication <span aria-hidden="true">/</span> HCI International 2024</p>
+              <h3>OxPal</h3>
+              <p>I co-authored a paper on a handheld biofeedback prototype that pairs a finger sensor with a mobile app for guided breathing. My contributions spanned hardware integration, signal processing, and the app.</p>
               <div className="ed-research-links">
                 <Link className="ed-textlink" href="/work/oxpal">Read case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
                 <a className="ed-textlink" href={oxpalPaper}>Read the paper <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
-            </article>
-            <article>
-              <p className="ed-label">Current interests</p>
-              <h3>Learning systems &amp; computation</h3>
-              <p>Machine learning, reinforcement learning, quantum computing, and human-centered systems.</p>
-            </article>
+            </div>
+            {oxpalFigure && (
+              <figure className="ed-research-figure">
+                <Link className="ed-research-image" href="/work/oxpal" aria-label="Open the OxPal hardware case study">
+                  <Image src={oxpalFigure.src} alt={oxpalFigure.alt} fill sizes="(max-width: 620px) calc(100vw - 40px), 445px" />
+                </Link>
+                <figcaption>
+                  <strong>{oxpalFigure.title} · Figure 3</strong>
+                  {oxpalFigure.figure && <small className="ed-figure-credit">{oxpalFigure.figure.credit}</small>}
+                </figcaption>
+              </figure>
+            )}
+          </article>
+          <div className="ed-research-interests">
+            <h3>Current interests</h3>
+            <p>Machine learning, reinforcement learning, quantum computing, and human-centered systems.</p>
           </div>
         </section>
 
-        <section id="leadership" className="ed-section" aria-labelledby="leadership-title">
-          <div className="ed-section-title"><h2 id="leadership-title">Leadership &amp; organizations</h2></div>
-          <div className="ed-leadership">
-            {leadership.map((entry) => (
-              <article key={entry.org}>
-                <h3>{entry.org}</h3>
-                <p>{entry.role}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        <PortfolioLeadership />
 
         <section id="about" className="ed-section ed-about" aria-labelledby="about-title">
-          <div>
-            <h2 id="about-title">About</h2>
-          </div>
           <div className="ed-about-copy">
-            <p>I&apos;m studying computer science with a minor in business administration at the University of Michigan. Away from my laptop, I play futsal and tennis.</p>
-            <p>In spring 2027, I&apos;m heading to EPFL in Lausanne, Switzerland, for an exchange.</p>
+            <h2 id="about-title">About</h2>
+            <p>I’m from Istanbul and now study computer science with a minor in business administration at the University of Michigan. I’m drawn to projects where I can build the software and study how people use it.</p>
+            <p>Outside engineering, I’m interested in soccer, basketball, and futsal.</p>
           </div>
+          <aside className="ed-about-exchange" aria-label="Upcoming exchange">
+            <p className="ed-label">Spring 2027 exchange</p>
+            <p className="ed-exchange-name">EPFL</p>
+            <p>Lausanne, Switzerland</p>
+          </aside>
         </section>
       </main>
       <footer className="ed-wrap">
@@ -177,6 +182,7 @@ export default function Home() {
             <p>I&apos;m open to conversations about engineering, research, and new ideas.</p>
           </div>
           <div className="ed-actions">
+            <a className="ed-textlink" href={linkedIn}>LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
             <a className="ed-textlink" href="https://github.com/ardaedil">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
             <a className="ed-textlink" href="/arda-edil-resume.pdf">Résumé <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
