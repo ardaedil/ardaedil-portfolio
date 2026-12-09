@@ -62,6 +62,7 @@ export const experience = [
     context: "Student consulting project",
     detail: "Lead five student developers building an organizational directory and task-discovery tool. Coordinate sprint planning, requirements, GitHub workflows, integration, and stakeholder review.",
     projectSlug: "people-connect",
+    logo: { src: "/experience/michigan-medicine.svg", width: 227, height: 28 },
   },
   {
     org: "BGTS",
@@ -69,6 +70,7 @@ export const experience = [
     period: "Jun – Aug 2026",
     context: "Internship",
     detail: "Built the librarian module for CaseForge, an intern-cohort project that helps proposal teams find relevant evidence from past engagements.",
+    logo: { src: "/experience/bgts.png", width: 384, height: 168 },
   },
   {
     org: "Menlo Innovations",
@@ -76,6 +78,7 @@ export const experience = [
     period: "Sep 2025 – May 2026",
     context: "Student consulting project · Project Punch",
     detail: "Led development of a timesheet data system, translating requirements into SQLite and SQLAlchemy schemas and coordinating Python data-import work.",
+    logo: { src: "/experience/menlo-innovations.svg", width: 154, height: 48 },
   },
   {
     org: "Setas Masterbatch",

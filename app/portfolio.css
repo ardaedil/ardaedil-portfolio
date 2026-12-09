@@ -265,6 +265,8 @@
 .ed-project-row h4 { margin-top: 4px; transition: color .18s ease; }
 .ed-experience article { grid-template-columns: minmax(110px, .56fr) minmax(0, 1.15fr) minmax(0, 1.35fr); align-items: start; }
 .ed-experience .ed-label { padding-top: 4px; }
+.ed-experience-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.ed-experience-logo { display: block; width: auto; height: auto; max-width: min(100%, 144px); max-height: 32px; }
 .ed-role { margin-top: 6px; font-size: 14px; }
 .ed-context { margin-top: 3px; color: var(--ed-muted); font-size: 12px; }
 .ed-experience-detail .ed-textlink { color: var(--ed-accent); }
@@ -329,18 +331,7 @@
 .ed-research-figure figcaption strong { display: block; color: var(--ed-text); font-weight: 560; }
 .ed-research-figure .ed-figure-credit { display: block; margin-top: 3px; }
 .ed-research-copy .ed-abstract { margin-top: 17px; padding-top: 12px; border-top: 1px solid var(--ed-line); }
-.ed-abstract summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  min-height: 30px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 560;
-}
-.ed-abstract summary::-webkit-details-marker { display: none; }
-.ed-abstract[open] summary svg { transform: rotate(180deg); }
+.ed-research-copy .ed-abstract h4 { margin-block: 5px 9px; font-size: 14px; font-weight: 560; }
 .ed-abstract-copy blockquote {
   margin: 8px 0 11px;
   padding-left: 13px;
@@ -505,6 +496,9 @@
   .ed-project-row > p { grid-column: 1; grid-row: 2; }
   .ed-project-row > svg { grid-column: 2; grid-row: 1; }
   .ed-experience article, .ed-case-section { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .ed-experience-meta { flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+  .ed-experience-meta .ed-label { padding-top: 0; }
+  .ed-experience-logo { max-width: min(48%, 144px); max-height: 28px; }
   .ed-research-feature, .ed-leadership, .ed-about { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .ed-pipeline { margin-top: 7px; }
   .ed-pipeline-flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }

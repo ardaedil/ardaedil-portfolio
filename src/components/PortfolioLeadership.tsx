@@ -44,9 +44,9 @@ export default function PortfolioLeadership() {
           </div>
         </article>
         <article className="ed-leadership-copy">
-          <p className="ed-label">Treasurer</p>
+          <p className="ed-label">Club treasurer</p>
           <h3>Michigan Sports Engineering and Technology (M-SET)</h3>
-          <p>I serve on the board of a student organization bringing together people interested in applying engineering and technology to sport.</p>
+          <p>I research university grants and corporate sponsorships, track application deadlines, and prepare sponsor outreach. I budget for the materials, equipment, and testing our student teams need to build sports engineering prototypes.</p>
         </article>
         <article className="ed-leadership-copy">
           <p className="ed-label">University of Michigan technology consulting club</p>

@@ -113,7 +113,10 @@ export default function Home() {
           <div className="ed-experience">
             {experience.map((entry) => (
               <article key={entry.org}>
-                <p className="ed-label">{entry.period}</p>
+                <div className="ed-experience-meta">
+                  <p className="ed-label">{entry.period}</p>
+                  {entry.logo && <Image className="ed-experience-logo" {...entry.logo} alt="" sizes="144px" />}
+                </div>
                 <div>
                   <h3>{entry.org}</h3>
                   <p className="ed-role">{entry.role}</p>

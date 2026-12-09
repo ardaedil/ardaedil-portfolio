@@ -43,12 +43,21 @@ test.describe("portfolio v2", () => {
     const experience = page.locator("#experience");
     await expect(experience.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(organizations);
     await expect(experience.getByText(/Student consulting project/)).toHaveCount(2);
+    await expect(experience.locator("img")).toHaveCount(3);
+    const logoFiles = ["michigan-medicine.svg", "bgts.png", "menlo-innovations.svg"];
+    for (const [index, file] of logoFiles.entries()) {
+      const entry = experience.getByRole("article").filter({ has: page.getByRole("heading", { name: organizations[index], exact: true }) });
+      await expect(entry.locator("img")).toHaveAttribute("src", new RegExp(file.replace(".", "\\.")));
+    }
     const leadership = page.locator("#leadership");
     await expect(leadership.getByRole("article")).toHaveCount(3);
     await expect(leadership).toContainText("Turkish Student Association");
     await expect(leadership).toContainText("President");
     await expect(leadership).toContainText("Michigan Sports Engineering and Technology (M-SET)");
-    await expect(leadership).toContainText("Treasurer");
+    const mset = leadership.getByRole("article").filter({ hasText: "Michigan Sports Engineering and Technology (M-SET)" });
+    await expect(mset.getByText("Club treasurer", { exact: true })).toBeVisible();
+    await expect(mset).toContainText("university grants and corporate sponsorships");
+    await expect(mset).toContainText("materials, equipment, and testing");
     await expect(leadership).toContainText("Innovation for Impact (IFI)");
     await expect(leadership).toContainText("University of Michigan technology consulting club");
     await expect(leadership.getByRole("img")).toHaveCount(2);
@@ -109,8 +118,8 @@ test.describe("portfolio v2", () => {
   test("explores the OxPal reconstruction and reads the credited abstract excerpt", async ({ page }, testInfo) => {
     await page.goto("/#research");
     const research = page.locator("#research");
-    const disclosure = research.locator("summary").filter({ hasText: "Abstract excerpt" });
-    await disclosure.click();
+    await expect(research.getByRole("heading", { name: "Abstract excerpt" })).toBeVisible();
+    await expect(research.locator("blockquote")).toBeVisible();
     await expect(research.locator("blockquote")).toContainText("we propose OxPal");
     await expect(research.getByRole("link", { name: "Full abstract at Springer" })).toHaveAttribute("href", /978-3-031-78561-0_2$/);
     await expect(page.locator("canvas")).toHaveCount(0);
