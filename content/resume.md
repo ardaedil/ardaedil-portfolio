@@ -12,10 +12,8 @@ Relevant coursework includes Introduction to Artificial Intelligence and Data St
 
 ## Experience
 
-### AgentSEO - Founder, 2026 - Present
-- Building a startup product that measures how reliably AI agents operate OpenAPI-based interfaces before touching production systems.
-- Designed a benchmark workflow for importing OpenAPI specs, normalizing tools, generating tasks, running provider adapters, and comparing deterministic outcomes.
-- Implemented a FastAPI, PostgreSQL, Next.js, and Tailwind stack with sandbox resets, visible traces, failure taxonomy, tests, Docker Compose, and keyless CI.
+### Michigan Medicine — Technical Project Manager, Oct 2026 - Present (student consulting project)
+- Lead five student developers on Family Medicine People Connect, coordinating requirements, sprint planning, GitHub workflows, integration, and stakeholder review.
 
 ### BGTS - Software Engineering Intern, Jun 2026 - Aug 2026
 - Owned the CaseForge librarian module, translating RFP requirements into ranked past-engagement matches with supporting rationale for proposal workflows.
@@ -50,3 +48,5 @@ Worked on an Innovation for Impact mobile app for University of Michigan student
 
 ## Leadership
 President of the University of Michigan Turkish Student Association since April 2026, leading a seven-member executive board.
+Treasurer of Michigan Sports Engineering and Technology (M-SET).
+Member and technical project manager in Innovation for Impact (IFI), a University of Michigan student technology consulting club.
