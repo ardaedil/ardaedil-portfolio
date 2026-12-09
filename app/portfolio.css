@@ -361,6 +361,16 @@
   background: var(--ed-surface);
 }
 .ed-leadership > .ed-leadership-copy { padding-top: 18px; border-top: 1px solid var(--ed-line); }
+.ed-leadership-brand {
+  display: grid;
+  grid-template-columns: clamp(74px, 12vw, 100px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(13px, 2vw, 19px);
+  margin-bottom: 13px;
+}
+.ed-leadership-brand img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.ed-leadership-brand > div { padding-top: 8px; }
+.ed-leadership-brand h3 span { white-space: nowrap; }
 .ed-leadership-copy h3 { margin-block: 6px 8px; }
 .ed-leadership-feature h3 { font-size: clamp(23px, 3vw, 33px); line-height: 1.08; }
 .ed-leadership-copy .ed-textlink { margin-top: 4px; color: var(--ed-accent); }

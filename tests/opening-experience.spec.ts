@@ -58,8 +58,10 @@ test.describe("portfolio v2", () => {
     await expect(mset.getByText("Club treasurer", { exact: true })).toBeVisible();
     await expect(mset).toContainText("university grants and corporate sponsorships");
     await expect(mset).toContainText("materials, equipment, and testing");
-    await expect(leadership).toContainText("Innovation for Impact (IFI)");
-    await expect(leadership).toContainText("University of Michigan technology consulting club");
+    await expect(mset.locator("img")).toHaveAttribute("src", "/leadership/mset-logo.webp");
+    const ifi = leadership.getByRole("article").filter({ hasText: "Innovation for Impact (IFI)" });
+    await expect(ifi).toContainText("University of Michigan technology consulting club");
+    await expect(ifi.locator("img")).toHaveAttribute("src", "/leadership/ifi-logo.webp");
     await expect(leadership.getByRole("img")).toHaveCount(2);
     await expect(leadership.getByText("Welcome barbecue at Vic South")).toBeVisible();
     await expect(leadership.getByText("TSA intramural soccer")).toBeVisible();

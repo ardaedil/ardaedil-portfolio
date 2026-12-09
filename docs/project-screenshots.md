@@ -16,6 +16,8 @@ The BGTS CaseForge pipeline is an HTML diagram based on the [internship notes](.
 
 The leadership section uses two existing WebPs from the [TSA event albums](https://ardaedil.github.io/tsa-website/events.html). The [TSA photo manifest](https://github.com/ardaedil/tsa-website/blob/dec9bfa9f0887840ab52c1856ce43777d497abd7/data/photo-sources.json) records the original filenames for the Vic South welcome barbecue and intramural soccer group photos.
 
+The [M-SET](https://maizepages.umich.edu/organization/mset) and [Innovation for Impact](https://maizepages.umich.edu/organization/innovationforimpact) logos use their U-M Maize Pages profile images, resized to 320 pixels square as WebPs.
+
 ## Reproduce the captures
 
 Install the portfolio dependencies and Chromium with `npm ci` and `npx playwright install chromium`. Follow each linked repository's README to install and start its local application. The [capture workflow](../.github/workflows/project-screenshots.yml) records the exact app revisions and setup.

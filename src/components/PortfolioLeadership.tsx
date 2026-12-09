@@ -44,13 +44,23 @@ export default function PortfolioLeadership() {
           </div>
         </article>
         <article className="ed-leadership-copy">
-          <p className="ed-label">Club treasurer</p>
-          <h3>Michigan Sports Engineering and Technology (M-SET)</h3>
+          <header className="ed-leadership-brand">
+            <Image src="/leadership/mset-logo.webp" alt="" width={320} height={320} unoptimized />
+            <div>
+              <p className="ed-label">Club treasurer</p>
+              <h3>Michigan Sports Engineering and Technology <span>(M-SET)</span></h3>
+            </div>
+          </header>
           <p>I research university grants and corporate sponsorships, track application deadlines, and prepare sponsor outreach. I budget for the materials, equipment, and testing our student teams need to build sports engineering prototypes.</p>
         </article>
         <article className="ed-leadership-copy">
-          <p className="ed-label">University of Michigan technology consulting club</p>
-          <h3>Innovation for Impact (IFI)</h3>
+          <header className="ed-leadership-brand">
+            <Image src="/leadership/ifi-logo.webp" alt="" width={320} height={320} unoptimized />
+            <div>
+              <p className="ed-label">University of Michigan technology consulting club</p>
+              <h3>Innovation for Impact <span>(IFI)</span></h3>
+            </div>
+          </header>
           <p>I contribute to student software projects. On Lore, I built mobile flows in React Native and Expo and connected them to Django REST APIs.</p>
           <a className="ed-textlink" href="https://innovation-for-impact.github.io/">
             Innovation for Impact <ArrowUpRight size={16} aria-hidden="true" />
