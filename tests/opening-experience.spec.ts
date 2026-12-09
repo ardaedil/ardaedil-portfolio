@@ -43,11 +43,11 @@ test.describe("portfolio v2", () => {
     const experience = page.locator("#experience");
     await expect(experience.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(organizations);
     await expect(experience.getByText(/Student consulting project/)).toHaveCount(2);
-    await expect(experience.locator("img")).toHaveCount(3);
-    const logoFiles = ["michigan-medicine.svg", "bgts.png", "menlo-innovations.svg"];
+    const logoFiles = ["michigan-medicine.svg", "bgts.png", "menlo-innovations.svg", "setas-masterbatch.png"];
+    await expect(experience.locator("img")).toHaveCount(logoFiles.length);
     for (const [index, file] of logoFiles.entries()) {
       const entry = experience.getByRole("article").filter({ has: page.getByRole("heading", { name: organizations[index], exact: true }) });
-      await expect(entry.locator("img")).toHaveAttribute("src", new RegExp(file.replace(".", "\\.")));
+      await expect(entry.locator("img")).toHaveAttribute("src", `/experience/${file}`);
     }
     const leadership = page.locator("#leadership");
     await expect(leadership.getByRole("article")).toHaveCount(3);

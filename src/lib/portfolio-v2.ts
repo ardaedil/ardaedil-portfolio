@@ -86,6 +86,7 @@ export const experience = [
     period: "Jun – Aug 2025",
     context: "Internship",
     detail: "Applied clustering and forecasting in Python and R. Forecast accuracy improved by about 13% in offline backtests.",
+    logo: { src: "/experience/setas-masterbatch.png", width: 119, height: 25 },
   },
 ];
 

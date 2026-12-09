@@ -115,7 +115,7 @@ export default function Home() {
               <article key={entry.org}>
                 <div className="ed-experience-meta">
                   <p className="ed-label">{entry.period}</p>
-                  {entry.logo && <Image className="ed-experience-logo" {...entry.logo} alt="" sizes="144px" />}
+                  <Image className="ed-experience-logo" {...entry.logo} alt="" unoptimized />
                 </div>
                 <div>
                   <h3>{entry.org}</h3>
