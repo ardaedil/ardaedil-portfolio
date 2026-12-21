@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
 import CaseForgePipeline from "../src/components/CaseForgePipeline";
 import OxpalAbstract from "../src/components/OxpalAbstract";
 import OxpalViewer from "../src/components/OxpalViewer";
+import TactiqPreview from "../src/components/TactiqPreview";
 import PortfolioHeader from "../src/components/PortfolioHeader";
 import PortfolioLeadership from "../src/components/PortfolioLeadership";
 import { experience, linkedIn, oxpalPaper, projects } from "../src/lib/portfolio-v2";
@@ -66,6 +67,7 @@ export default function Home() {
                     <Image src={cover.src} alt={cover.alt} fill
                       sizes={(index === 0 || project.slug === "tactiq") ? "(max-width: 620px) calc(100vw - 58px), (max-width: 850px) calc(100vw - 86px), (max-width: 1340px) 59vw, 760px"
                         : "(max-width: 620px) calc(100vw - 40px), (max-width: 1340px) 44vw, 570px"} />
+                    {project.slug === "tactiq" && <TactiqPreview />}
                   </div>
                 </div>
                 <div className="ed-feature-copy">
