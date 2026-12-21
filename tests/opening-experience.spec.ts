@@ -242,3 +242,32 @@ test.describe("portfolio v2", () => {
     }
   });
 });
+
+test("previews TactIQ on mouse hover and keeps the card navigable", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const card = page.locator("article:has(#project-tactiq)");
+  const video = card.locator("video");
+  await card.scrollIntoViewIfNeeded();
+  await expect(video).not.toHaveAttribute("src");
+  if (isMobile) {
+    await card.tap();
+  } else {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await card.hover();
+    await expect(video).not.toHaveAttribute("src");
+    await page.mouse.move(0, 0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await card.getByRole("link").hover();
+    await expect(video).toBeVisible();
+    await expect(video).toHaveJSProperty("muted", true);
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+    await page.mouse.move(0, 0);
+    await expect(video).toBeHidden();
+    await expect(video).toHaveJSProperty("paused", true);
+    await expect(video).toHaveJSProperty("currentTime", 0);
+    await card.hover({ position: { x: 800, y: 120 } });
+    await expect(video).toBeVisible();
+    await card.click();
+  }
+  await expect(page).toHaveURL(/\/work\/tactiq$/);
+});
