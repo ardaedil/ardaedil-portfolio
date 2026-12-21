@@ -210,6 +210,16 @@ test.describe("portfolio v2", () => {
       await expect(page.getByRole("region", { name: "Project at a glance" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Technologies used" })).toBeVisible();
       await expect(page.getByText("My role", { exact: true })).toBeVisible();
+      if (slug === "tactiq") {
+        const video = page.getByLabel("TactIQ corner analysis");
+        await expect(video).toHaveAttribute("preload", "none");
+        await expect(video).toHaveJSProperty("controls", true);
+        await video.evaluate(async (element: HTMLVideoElement) => {
+          await element.play();
+          element.pause();
+        });
+        await expect(video).toHaveJSProperty("videoWidth", 1920);
+      }
       if (slug === "paltune") {
         await expect(page.getByText("Proposed price for the interest test")).toBeVisible();
         await expect(page.getByText(/product is still a concept/)).toBeVisible();

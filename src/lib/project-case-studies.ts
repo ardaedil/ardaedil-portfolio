@@ -33,7 +33,7 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
       {
         title: "Winning the header can leave more space open",
         paragraphs: [
-          "In the synthetic replay shown here, balanced coverage turns an attacking flick into a defensive header. Yet the defenders travel an extra 4.54 metres together and their exposure score rises from 0.952 to 1.028.",
+          "In the separate synthetic replay below, balanced coverage turns an attacking flick into a defensive header. Yet the defenders travel an extra 4.54 metres together and their exposure score rises from 0.952 to 1.028.",
           "Across 86 paired simulations, balanced coverage reduced exposure in 73 and required more movement in 85. Attackers still reached the ball first eight times with balanced coverage and three times with persistent marking. Exposure measures space over time. It can’t tell us the probability of conceding a goal.",
         ],
       },
