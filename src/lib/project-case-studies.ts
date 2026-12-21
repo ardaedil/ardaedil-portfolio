@@ -9,6 +9,42 @@ type CaseStudy = {
 };
 
 export const caseStudies: Record<ProjectSlug, CaseStudy> = {
+  tactiq: {
+    role: "Independent research and development",
+    facts: [
+      { value: "7", label: "Bundesliga matches in the tracking data" },
+      { value: "48 of 57", label: "Corners aligned with tracking data" },
+      { value: "86", label: "Paired simulations compared" },
+    ],
+    sections: [
+      {
+        title: "Who covers the far post?",
+        paragraphs: [
+          "When a defender follows a runner toward the ball, someone else has to cover the space they leave behind. I wanted to see how much that decision matters on a corner kick. So I built TactIQ to replay the same delivery with different instructions for the defenders.",
+        ],
+      },
+      {
+        title: "From player positions to a replay",
+        paragraphs: [
+          "I represented each player as a point in a moving graph. That lets a motion model learn how players respond to nearby teammates and opponents. I used professional tracking data to evaluate motion forecasts on matches held out of training.",
+          "For the simulation, I fixed the starting positions and the ball’s launch. In one run, defenders stayed with their marks. In the other, one defender held space on the far side. I tracked first contact, how far the defenders moved and how much space they left exposed over time.",
+        ],
+      },
+      {
+        title: "Winning the header can leave more space open",
+        paragraphs: [
+          "In the synthetic replay shown here, balanced coverage turns an attacking flick into a defensive header. Yet the defenders travel an extra 4.54 metres together and their exposure score rises from 0.952 to 1.028.",
+          "Across 86 paired simulations, balanced coverage reduced exposure in 73 and required more movement in 85. Attackers still reached the ball first eight times with balanced coverage and three times with persistent marking. Exposure measures space over time. It can’t tell us the probability of conceding a goal.",
+        ],
+      },
+    ],
+    technologies: [
+      { label: "Computer vision", description: "Player tracking and camera calibration map broadcast footage onto pitch coordinates." },
+      { label: "Graph learning", description: "Graph attention models interactions between players, and a gated recurrent unit tracks motion over time." },
+      { label: "Python simulation", description: "Constrained optimization guides defensive movement while a 3D ball flight model checks for contact between time steps." },
+    ],
+    reference: { href: "https://github.com/ardaedil/TactIQ/blob/45f4ab303878a16a4f54aa973e7cf3db022fb8f2/README.md", label: "Simulation results and methodology" },
+  },
   agentseo: {
     role: "Founder & full-stack developer",
     facts: [

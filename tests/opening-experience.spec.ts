@@ -9,6 +9,7 @@ const organizations = [
 ];
 
 const screenshotsPerProject = new Map([
+  ["tactiq", 2],
   ["agentseo", 4],
   ["paltune", 2],
   ["varlens-ai", 2],
@@ -71,8 +72,9 @@ test.describe("portfolio v2", () => {
     await expect(page.locator("#about")).toContainText("soccer, basketball, and futsal");
     await expect(page.locator("#about")).not.toContainText(/tennis/i);
     const work = page.locator("#projects");
-    await expect(work.locator("a")).toHaveCount(5);
-    await expect(work.locator("img")).toHaveCount(5);
+    await expect(work.locator("a")).toHaveCount(screenshotsPerProject.size);
+    await expect(work.locator("img")).toHaveCount(screenshotsPerProject.size);
+    await expect(work.getByText("Synthetic corner simulation")).toBeVisible();
     await expect(work.getByText("Fictional demo data", { exact: true })).toBeVisible();
     await expect(work.getByText("Prototype photo · Figure 2")).toBeVisible();
     await expect(work.getByText(/MarioMind|Stock Analyzer/)).toHaveCount(0);

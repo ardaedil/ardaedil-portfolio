@@ -60,11 +60,11 @@ export default function Home() {
           </div>
           <div className="ed-feature-grid">
             {featured.map(({ project, cover }, index) => cover && (
-              <article key={project.slug} className={index === 0 ? "ed-feature ed-feature-lead" : "ed-feature"}>
+              <article key={project.slug} className={(index === 0 || project.slug === "tactiq") ? "ed-feature ed-feature-lead" : "ed-feature"}>
                 <div className="ed-media">
                   <div className={`ed-media-frame${cover.figure ? " ed-media-figure" : ""}`}>
                     <Image src={cover.src} alt={cover.alt} fill
-                      sizes={index === 0 ? "(max-width: 620px) calc(100vw - 58px), (max-width: 850px) calc(100vw - 86px), (max-width: 1340px) 59vw, 760px"
+                      sizes={(index === 0 || project.slug === "tactiq") ? "(max-width: 620px) calc(100vw - 58px), (max-width: 850px) calc(100vw - 86px), (max-width: 1340px) 59vw, 760px"
                         : "(max-width: 620px) calc(100vw - 40px), (max-width: 1340px) 44vw, 570px"} />
                   </div>
                 </div>
