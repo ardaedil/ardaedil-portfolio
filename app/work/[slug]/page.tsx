@@ -28,7 +28,10 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const study = caseStudies[project.slug];
-  const [cover, ...gallery] = getProjectMedia(slug);
+  const media = getProjectMedia(slug);
+  const hasVideo = slug === "tactiq";
+  const cover = hasVideo ? undefined : media[0];
+  const gallery = hasVideo ? media : media.slice(1);
   const oxpalFigure = project.slug === "oxpal" ? gallery[0] : undefined;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
@@ -75,6 +78,28 @@ export default async function ProjectPage({ params }: Props) {
         </section>
 
         {oxpalFigure && <OxpalAbstract />}
+        {hasVideo && (
+          <figure className="ed-case-media">
+            <video
+              className="w-full rounded-lg"
+              width={1920}
+              height={1080}
+              controls
+              playsInline
+              preload="none"
+              poster="/projects/tactiq-poster.webp"
+              src="/projects/tactiq.mp4"
+              aria-label="TactIQ corner analysis"
+              aria-describedby="corner-summary"
+            >
+              <a href="/projects/tactiq.mp4">Open the TactIQ video</a>
+            </video>
+            <figcaption id="corner-summary">
+              <strong>Galatasaray vs. Alanyaspor · 32 seconds · Silent</strong>
+              A player graph highlights one defender covering two attackers. Both simulated defenses head the ball away, missing the attacking touch seen in the match.
+            </figcaption>
+          </figure>
+        )}
         {cover && <ProjectImage media={cover} />}
 
         <div className="ed-case-story">

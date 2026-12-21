@@ -9,6 +9,7 @@ const organizations = [
 ];
 
 const screenshotsPerProject = new Map([
+  ["tactiq", 2],
   ["agentseo", 4],
   ["paltune", 2],
   ["varlens-ai", 2],
@@ -71,8 +72,9 @@ test.describe("portfolio v2", () => {
     await expect(page.locator("#about")).toContainText("soccer, basketball, and futsal");
     await expect(page.locator("#about")).not.toContainText(/tennis/i);
     const work = page.locator("#projects");
-    await expect(work.locator("a")).toHaveCount(5);
-    await expect(work.locator("img")).toHaveCount(5);
+    await expect(work.locator("a")).toHaveCount(screenshotsPerProject.size);
+    await expect(work.locator("img")).toHaveCount(screenshotsPerProject.size);
+    await expect(work.getByText("Synthetic corner simulation")).toBeVisible();
     await expect(work.getByText("Fictional demo data", { exact: true })).toBeVisible();
     await expect(work.getByText("Prototype photo · Figure 2")).toBeVisible();
     await expect(work.getByText(/MarioMind|Stock Analyzer/)).toHaveCount(0);
@@ -208,6 +210,16 @@ test.describe("portfolio v2", () => {
       await expect(page.getByRole("region", { name: "Project at a glance" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Technologies used" })).toBeVisible();
       await expect(page.getByText("My role", { exact: true })).toBeVisible();
+      if (slug === "tactiq") {
+        const video = page.getByLabel("TactIQ corner analysis");
+        await expect(video).toHaveAttribute("preload", "none");
+        await expect(video).toHaveJSProperty("controls", true);
+        await video.evaluate(async (element: HTMLVideoElement) => {
+          await element.play();
+          element.pause();
+        });
+        await expect(video).toHaveJSProperty("videoWidth", 1920);
+      }
       if (slug === "paltune") {
         await expect(page.getByText("Proposed price for the interest test")).toBeVisible();
         await expect(page.getByText(/product is still a concept/)).toBeVisible();

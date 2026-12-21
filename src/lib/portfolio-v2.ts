@@ -32,6 +32,16 @@ export const projects = [
     urlLabel: "View source",
   },
   {
+    slug: "tactiq",
+    title: "TactIQ",
+    category: "Soccer analytics",
+    year: "2026",
+    stack: ["Python", "Computer vision", "Graph learning"],
+    summary: "I simulated the same corner kick with two defensive strategies to see who gets to the ball first and who covers the far post.",
+    url: "https://github.com/ardaedil/TactIQ",
+    urlLabel: "View source",
+  },
+  {
     slug: "people-connect",
     title: "People Connect",
     category: "Student consulting",

@@ -15,6 +15,21 @@ export type ProjectMedia = {
 const oxpalCredit = "Özkurt et al. First published in HCI International 2024 – Late Breaking Posters, CCIS vol. 2321, p. 17 (2025), by Springer Nature.";
 
 const mediaByProject: Record<string, ProjectMedia[]> = {
+  tactiq: [
+    {
+      src: "/projects/tactiq-contact.webp",
+      alt: "Two simulated ball paths ending in an attacking flick under persistent marking and a defensive header under balanced coverage",
+      title: "First contact",
+      caption: "In this synthetic replay, the white line traces the ball. Mint defenders travel 20.06 m collectively on the left and 24.60 m on the right.",
+      note: "Synthetic corner simulation",
+    },
+    {
+      src: "/projects/tactiq-setup.webp",
+      alt: "Identical starting positions for both strategies with lines between nearby players",
+      title: "Before the kick",
+      caption: "The demo starts with 11 fictional players. Lines connect players less than five metres apart.",
+    },
+  ],
   agentseo: [
     {
       src: "/projects/agentseo-evaluation.webp",
